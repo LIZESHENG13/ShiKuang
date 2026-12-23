@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ShiKuang — Autoregressive in Time, Parallel in Polyphony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --bg-tint: #F4F0E8;
+    --card: #FFFFFF;
+    --ink: #161B22;
+    --ink-soft: #4B5563;
+    --ink-muted: #6B7280;
+    --rule: #E5DFD3;
+    --rule-strong: #D3CBB9;
+
+    --teal: #176352;
+    --teal-bg: #ECF6F3;
+    --teal-bd: #B6DDD2;
+
+    --blue: #2C5270;
+    --blue-bg: #EEF4F8;
+    --blue-bd: #C2D5E4;
+
+    --gold: #B07210;
+    --gold-bg: #FCF4E2;
+    --gold-bd: #E6CB97;
+
+    --red: #B4323B;
+    --red-bg: #FDEEEF;
+    --red-bd: #E8BDC0;
+
+    --serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(22, 27, 34, 0.04), 0 10px 28px rgba(22, 27, 34, 0.035);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Subtle top sticky navigation */
+  nav.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 248, 244, 0.90);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0.72rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.28rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .brand-mark {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.80rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* Layout Container */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* Hero */
+  header.hero {
+    padding: 4.2rem 0 3.0rem;
+    border-bottom: 1px solid var(--rule);
+    background: radial-gradient(ellipse 75% 65% at 50% 0%, rgba(23, 99, 82, 0.045), transparent 72%);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: var(--teal-bg);
+    border: 1px solid var(--teal-bd);
+    padding: 0.28rem 0.72rem;
+    border-radius: 999px;
+    margin-bottom: 1.25rem;
+  }
+  h1.paper-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(2.2rem, 4.4vw, 3.35rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    max-width: 860px;
+    margin-bottom: 0.9rem;
+  }
+  .paper-title span.sub {
+    display: block;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--blue);
+    font-size: 0.78em;
+    margin-top: 0.25rem;
+  }
+  .authors-line {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    margin-bottom: 1.5rem;
+  }
+  .epigraph {
+    max-width: 820px;
+    font-size: 1.01rem;
+    color: var(--ink-soft);
+    border-left: 2.5px solid var(--gold);
+    padding-left: 1.1rem;
+    margin-bottom: 2.1rem;
+  }
+  .epigraph em { font-family: var(--serif); font-size: 1.12rem; color: var(--ink); }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.9rem;
+    margin-bottom: 2.2rem;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 1.0rem 1.1rem;
+    box-shadow: var(--shadow);
+  }
+  .kpi-num {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.85rem;
+    line-height: 1.1;
+    color: var(--teal);
+  }
+  .kpi-label {
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 0.25rem;
+  }
+  .kpi-sub {
+    font-size: 0.73rem;
+    color: var(--ink-muted);
+    margin-top: 0.15rem;
+  }
+
+  /* Figure Frames */
+  .fig-row-2 {
+    display: grid;
+    grid-template-columns: 0.85fr 1.35fr;
+    gap: 1.1rem;
+    align-items: stretch;
+  }
+  .fig-frame {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 1.0rem 1.1rem 0.9rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .fig-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+  }
+  .fig-caption {
+    margin-top: 0.7rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.80rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .fig-caption strong { color: var(--ink); }
+
+  /* Sections */
+  section.chapter {
+    padding: 3.6rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--blue);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  h2.sec-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(1.65rem, 2.7vw, 2.15rem);
+    line-height: 1.18;
+    color: var(--ink);
+  }
+  .sec-ref {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    background: var(--bg-tint);
+    border: 1px solid var(--rule);
+    padding: 0.22rem 0.62rem;
+    border-radius: 6px;
+  }
+  p.sec-lead {
+    max-width: 860px;
+    color: var(--ink-soft);
+    margin-bottom: 1.75rem;
+    font-size: 0.95rem;
+  }
+
+  /* Corpus Tabs */
+  .tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    background: var(--bg-tint);
+    border: 1px solid var(--rule);
+    padding: 0.3rem;
+    border-radius: 9px;
+    margin-bottom: 1.35rem;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    padding: 0.46rem 0.95rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active {
+    background: var(--card);
+    color: var(--teal);
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(22, 27, 34, 0.09);
+  }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* Track Cards Grid */
+  .audio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.9rem;
+  }
+  .audio-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem;
+  }
+  .audio-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.1rem;
+  }
+  .audio-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.85rem;
+  }
+
+  /* Individual Audio Track Card */
+  .track-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 0.95rem 1.0rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.7rem;
+    transition: border-color 0.16s, transform 0.16s;
+  }
+  .track-card.ours {
+    border-color: var(--teal-bd);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7FBF9 100%);
+  }
+  .track-card.cond {
+    border-color: var(--gold-bd);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FDF9F0 100%);
+  }
+  .track-card.fail {
+    border-color: var(--red-bd);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FDF7F7 100%);
+  }
+  .track-card.playing {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 2px rgba(23, 99, 82, 0.15), var(--shadow);
+  }
+
+  .track-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .track-name {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .track-sub {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    margin-top: 0.18rem;
+    line-height: 1.35;
+  }
+
+  /* Semantic Pills */
+  .pill {
+    font-family: var(--mono);
+    font-size: 0.67rem;
+    font-weight: 500;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .pill-ours { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-bd); }
+  .pill-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-bd); }
+  .pill-gold { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-bd); }
+  .pill-red  { background: var(--red-bg);  color: var(--red);  border: 1px solid var(--red-bd); }
+  .pill-muted { background: var(--bg-tint); color: var(--ink-soft); border: 1px solid var(--rule); }
+
+  /* Sculpted Custom Audio Player */
+  .player {
+    display: flex;
+    align-items: center;
+    gap: 0.62rem;
+    padding-top: 0.25rem;
+  }
+  .play-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--rule-strong);
+    background: var(--bg);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .track-card.ours .play-btn {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #FFFFFF;
+  }
+  .track-card.cond .play-btn {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #FFFFFF;
+  }
+  .play-btn:hover { transform: scale(1.05); }
+  .play-btn svg { width: 13px; height: 13px; fill: currentColor; }
+  .track-card.playing .play-btn {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #FFFFFF;
+  }
+  .prog-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+  .prog-bar {
+    position: relative;
+    height: 6px;
+    background: var(--bg-tint);
+    border-radius: 999px;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .prog-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0%;
+    background: var(--blue);
+    border-radius: 999px;
+    transition: width 0.08s linear;
+  }
+  .track-card.ours .prog-fill { background: var(--teal); }
+  .track-card.cond .prog-fill { background: var(--gold); }
+  .track-card.fail .prog-fill { background: var(--red); }
+  .time-row {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 0.67rem;
+    color: var(--ink-muted);
+  }
+
+  /* Prompt Showcase Block */
+  .showcase-block {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 1.35rem 1.45rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.35rem;
+  }
+  .showcase-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .showcase-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.32rem;
+    color: var(--ink);
+  }
+  .caption-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.07rem;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--bg);
+    border-left: 2.5px solid var(--gold);
+    padding: 0.7rem 1.0rem;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 0.85rem;
+  }
+  .inst-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1.0rem;
+  }
+  .inst-chips .chip-label {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    margin-right: 0.25rem;
+  }
+  .roll-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    margin-bottom: 1.0rem;
+    background: #FFFFFF;
+  }
+
+  /* Long-form Pair Card */
+  .long-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 0.95rem 1.0rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .long-card.ours {
+    border-color: var(--teal-bd);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7FBF9 100%);
+  }
+  .long-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .long-card-title { font-weight: 600; font-size: 0.88rem; }
+  .mini-slot {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    padding: 0.55rem 0.65rem;
+  }
+  .mini-slot.playing {
+    border-color: var(--teal);
+    background: var(--teal-bg);
+  }
+  .mini-slot-lbl {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.71rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    margin-bottom: 0.3rem;
+  }
+
+  /* Editorial Table */
+  .table-wrap {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.35rem;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+  }
+  table.academic {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+  table.academic th, table.academic td {
+    padding: 0.54rem 0.75rem;
+    text-align: right;
+    border-bottom: 1px solid var(--rule);
+    font-variant-numeric: tabular-nums;
+  }
+  table.academic th:first-child, table.academic td:first-child { text-align: left; }
+  table.academic thead th {
+    font-weight: 600;
+    color: var(--ink);
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    background: var(--bg);
+  }
+  table.academic tr.group-row td {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--blue);
+    background: var(--bg);
+    padding-top: 0.7rem;
+  }
+  table.academic tr.hl td { background: var(--teal-bg); }
+  table.academic tbody tr:last-child td { border-bottom: 1.5px solid var(--ink); }
+  .best { font-weight: 700; color: var(--teal); }
+
+  /* Code block */
+  pre.code-box {
+    background: #1B222A;
+    color: #E6EDF3;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    padding: 1.15rem 1.3rem;
+    border-radius: var(--radius);
+    overflow-x: auto;
+    border: 1px solid #2D3742;
+  }
+  .code-k { color: #7EE787; }
+  .code-c { color: #8B949E; }
+
+  /* Footer */
+  footer {
+    padding: 2.6rem 0 3.2rem;
+    color: var(--ink-muted);
+    font-size: 0.80rem;
+    text-align: center;
+  }
+  footer p + p { margin-top: 0.35rem; }
+
+  .legend-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin: 0.65rem 0 1.25rem;
+  }
+  .swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 0.35rem;
+    vertical-align: -1px;
+  }
+
+  @media (max-width: 900px) {
+    .kpi-grid, .audio-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .fig-row-2, .audio-grid-3, .audio-grid-2 { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><span class="brand-mark"></span>ShiKuang</a>
+    <ul class="nav-links">
+      <li><a href="#sec-fidelity">§1 Fidelity</a></li>
+      <li><a href="#sec-text">§2 Text-to-MIDI</a></li>
+      <li><a href="#sec-direction">§3 Bidirectional</a></li>
+      <li><a href="#sec-control">§4 Zero-Shot Control</a></li>
+      <li><a href="#sec-long">§5 Long-Form</a></li>
+      <li><a href="#sec-listening">§6 Listening</a></li>
+      <li><a href="#sec-code">Code</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container">
+    <div class="eyebrow">ICML 2026 &middot; Anonymous Supplementary Audio &amp; Code Showcase</div>
+    <h1 class="paper-title">
+      ShiKuang
+      <span class="sub">Autoregressive in Time, Parallel in Polyphony</span>
+    </h1>
+    <div class="authors-line">Anonymous Authors &nbsp;&middot;&nbsp; Double-Blind Review Artifact &nbsp;&middot;&nbsp; All audio rendered at 44.1 kHz, &minus;16 LUFS</div>
+    <p class="epigraph">
+      <em>Let musical time determine the order of generation.</em> Rather than serializing simultaneous notes into a fixed top-down or bottom-up chain, <strong>ShiKuang</strong> plans each onset autoregressively and denoises all concurrent voices in parallel—decoupling sequence length from polyphonic density while enabling any supplied voice, chord progression, or ensemble palette to guide generation zero-shot.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-num">4.9&times;</div>
+        <div class="kpi-label">Single-Stream Speedup</div>
+        <div class="kpi-sub">89.5 notes/s at T=1 vs. 18.2 for REMI across 4 corpora</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num">+12.5 pp</div>
+        <div class="kpi-label">Bass Harmonization (C4)</div>
+        <div class="kpi-sub">85.9% vs. 73.4% consonance over Serial Inner AR</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num">70.2%</div>
+        <div class="kpi-label">Exact Ensemble Coverage</div>
+        <div class="kpi-sub">vs. 26.0% for 8-step Amadeus-S on 500 MidiCaps prompts</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num">4 / 4</div>
+        <div class="kpi-label">Human &amp; Audio-LLM Consensus</div>
+        <div class="kpi-sub">Ranked #1 generator by humans + 3 native audio model families</div>
+      </div>
+    </div>
+
+    <div class="fig-row-2">
+      <div class="fig-frame">
+        <img src="assets/figs/fig1_onsets.png" alt="Figure 1: Twelve notes, three onsets" />
+        <div class="fig-caption">
+          <strong>Figure 1 — Core Insight.</strong> Twelve notes occupy only three musical onsets. Note-wise serialization spends twelve sequential steps; ShiKuang advances one onset per outer step and denoises simultaneous notes in parallel.
+        </div>
+      </div>
+      <div class="fig-frame">
+        <img src="assets/figs/fig2_arch.png" alt="Figure 2: ShiKuang Architecture" />
+        <div class="fig-caption">
+          <strong>Figure 2 — Architecture &amp; Multi-Scale Musical Memory (M&sup3;).</strong> The outer causal Transformer pools each chord into one onset state and predicts timing, chord, and polyphony; the inner 4-layer bidirectional denoiser attends to M&sup3; to coordinate all simultaneous note attributes in parallel.
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: Cross-Dataset Unconditional Fidelity                       -->
+  <!-- ===================================================================== -->
+  <section class="chapter" id="sec-fidelity">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="sec-num">Section 01 &middot; Unconditional Generation</span>
+          <h2 class="sec-title">Cross-Dataset Fidelity &amp; Quality&ndash;Efficiency Frontier</h2>
+        </div>
+        <span class="sec-ref">Paper &sect;4.1&ndash;4.2 &middot; Table 1 &amp; Fig. 3</span>
+      </div>
+      <p class="sec-lead">
+        Across four symbolic corpora spanning orchestral scores (SOD), multi-track bands (LakhClean), and piano arrangements (POP909, Pop1k7), ShiKuang reaches <strong>0.9072 mean overlap</strong> (FMD 7.18) at <em>T</em>=4 and <strong>0.8957</strong> at <em>T</em>=1 (89.5 notes/s, 4.9&times; faster than REMI). Below, audition representative generations across all four domains—including top-rated orchestral clips from our blinded listening study alongside one-step note-level diffusion (Amadeus*), which suffers severe register and ensemble collapse.
+      </p>
+
+      <div class="fig-frame" style="margin-bottom: 1.5rem; max-width: 720px;">
+        <img src="assets/figs/fig3_frontier.png" alt="Figure 3: Quality-Efficiency Frontier" />
+        <div class="fig-caption">
+          <strong>Figure 3 — Quality&ndash;Efficiency Frontier.</strong> Four-corpus mean overlap versus single-stream throughput (top) and MidiCaps instrument F1 versus speed (bottom).
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tab-sod">SOD &middot; Orchestral</button>
+        <button class="tab-btn" data-tab="tab-lakh">LakhClean &middot; Multi-Track Band</button>
+        <button class="tab-btn" data-tab="tab-pop909">POP909 &middot; Pop Piano</button>
+        <button class="tab-btn" data-tab="tab-pop1k7">Pop1k7 &middot; Expressive Piano</button>
+      </div>
+
+      <!-- Tab 1: SOD -->
+      <div class="tab-pane active" id="tab-sod">
+        <div class="audio-grid">
+          <div class="track-card" data-src="assets/audio/s1_sod_gt.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Reference Music (Real GT)</div>
+                <div class="track-sub">Held-out SOD validation score &middot; Blind MOS 4.18</div>
+              </div>
+              <span class="pill pill-blue">Reference</span>
+            </div>
+            <div class="player"></div>
+          </div>
+
+          <div class="track-card ours" data-src="assets/audio/s1_sod_sk4.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">ShiKuang (T=4)</div>
+                <div class="track-sub">OA 0.897 &middot; FMD 7.26 &middot; 89.3 notes/s &middot; Blind 4.00</div>
+              </div>
+              <span class="pill pill-ours">Ours &middot; T=4</span>
+            </div>
+            <div class="player"></div>
+          </div>
+
+          <div class="track-card ours" data-src="assets/audio/s1_sod_sk1.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">ShiKuang (T=1)</div>
+                <div class="track-sub">OA 0.893 &middot; FMD 6.26 &middot; 137.6 notes/s &middot; Blind 4.14 / Neon 5</div>
+              </div>
+              <span class="pill pill-ours">Ours &middot; 1-Pass</span>
+            </div>
+            <div class="player"></div>
+          </div>
+
+          <div class="track-card" data-src="assets/audio/s1_sod_remi.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">REMI (Baseline)</div>
+                <div class="track-sub">OA 0.871 &middot; FMD 13.98 &middot; 18.2 notes/s (7.6&times; slower)</div>
+              </div>
+              <span class="pill pill-muted">ACM MM'20</span>
+            </div>
+            <div class="player"></div>
+          </div>
+
+          <div class="track-card fail" data-src="assets/audio/s1_sod_ama1.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Amadeus* (T=1)</div>
+                <div class="track-sub">OA 0.810 &middot; FMD 285.0 &middot; Blind 2.71 / Neon 1 (collapses)</div>
+              </div>
+              <span class="pill pill-red">Collapse</span>
+            </div>
+            <div class="player"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: LakhClean -->
+      <div class="tab-pane" id="tab-lakh">
+        <div class="audio-grid">
+          <div class="track-card" data-src="assets/audio/s1_lakh_gt.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Reference Music (Real GT)</div>
+                <div class="track-sub">Held-out LakhClean multi-track band excerpt</div>
+              </div>
+              <span class="pill pill-blue">Reference</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card ours" data-src="assets/audio/s1_lakh_sk2.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">ShiKuang (T=2)</div>
+                <div class="track-sub">Best OA 0.890 &middot; FMD 9.11 &middot; 157.6 n/s at T=1</div>
+              </div>
+              <span class="pill pill-ours">Ours &middot; #1 OA</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card" data-src="assets/audio/s1_lakh_remi.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">REMI (Baseline)</div>
+                <div class="track-sub">OA 0.875 &middot; FMD 15.64 &middot; Flat note-wise AR</div>
+              </div>
+              <span class="pill pill-muted">Baseline</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card fail" data-src="assets/audio/s1_lakh_ama1.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Amadeus* (T=1)</div>
+                <div class="track-sub">OA 0.768 &middot; FMD 1,043 &middot; Severe instrument scatter</div>
+              </div>
+              <span class="pill pill-red">Collapse</span>
+            </div>
+            <div class="player"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: POP909 -->
+      <div class="tab-pane" id="tab-pop909">
+        <div class="audio-grid">
+          <div class="track-card" data-src="assets/audio/s1_pop909_gt.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Reference Music (Real GT)</div>
+                <div class="track-sub">Held-out POP909 pop piano arrangement</div>
+              </div>
+              <span class="pill pill-blue">Reference</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card ours" data-src="assets/audio/s1_pop909_sk4.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">ShiKuang (T=4)</div>
+                <div class="track-sub">OA 0.942 &middot; FMD 9.26 &middot; Expressive left/right phrasing</div>
+              </div>
+              <span class="pill pill-ours">Ours &middot; T=4</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card" data-src="assets/audio/s1_pop909_remi.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">REMI (Baseline)</div>
+                <div class="track-sub">OA 0.921 &middot; FMD 4.76 &middot; Sequential token decoding</div>
+              </div>
+              <span class="pill pill-muted">Baseline</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card fail" data-src="assets/audio/s1_pop909_ama5.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Amadeus* (T=5)</div>
+                <div class="track-sub">OA 0.841 &middot; FMD 174.1 &middot; Timing &amp; register drift</div>
+              </div>
+              <span class="pill pill-red">Degraded</span>
+            </div>
+            <div class="player"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Pop1k7 -->
+      <div class="tab-pane" id="tab-pop1k7">
+        <div class="audio-grid">
+          <div class="track-card" data-src="assets/audio/s1_pop1k7_gt.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Reference Music (Real GT)</div>
+                <div class="track-sub">Held-out Pop1k7 expressive solo piano</div>
+              </div>
+              <span class="pill pill-blue">Reference</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card ours" data-src="assets/audio/s1_pop1k7_sk2.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">ShiKuang (T=2)</div>
+                <div class="track-sub">Best OA 0.938 &middot; FMD 3.32 &middot; Fluid accompaniment</div>
+              </div>
+              <span class="pill pill-ours">Ours &middot; #1 OA</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card" data-src="assets/audio/s1_pop1k7_nmt.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">NMT (Baseline)</div>
+                <div class="track-sub">OA 0.920 &middot; FMD 8.29 &middot; Nested sub-token decoder</div>
+              </div>
+              <span class="pill pill-muted">ISMIR'24</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card fail" data-src="assets/audio/s1_pop1k7_ama1.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Amadeus* (T=1)</div>
+                <div class="track-sub">OA 0.926 &middot; FMD 20.16 &middot; 4.8&times; higher joint FMD</div>
+              </div>
+              <span class="pill pill-red">High FMD</span>
+            </div>
+            <div class="player"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: Text-Conditioned Ensemble Generation on MidiCaps           -->
+  <!-- ===================================================================== -->
+  <section class="chapter" id="sec-text">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="sec-num">Section 02 &middot; Text-to-MIDI Conditioning</span>
+          <h2 class="sec-title">Piece-Level Ensemble Planning from Natural Captions</h2>
+        </div>
+        <span class="sec-ref">Paper &sect;4.3 &middot; Table 2 &amp; Fig. 3b</span>
+      </div>
+      <p class="sec-lead">
+        Trained solely on MidiCaps without external MIDI pretraining, <strong>Text-ShiKuang (<em>T</em>=1)</strong> predicts a piece-level instrument roster and pitch-class profile before the first onset—raising exact ensemble coverage from <strong>26.0% to 70.2%</strong> and F1 from <strong>73.4% to 78.4%</strong> over pretrained 8-step Amadeus-S at <strong>6.9&times; faster single-stream speed</strong> (131.9 vs. 19.1 notes/s). Below are three held-out test captions where one-pass Text-ShiKuang won across <em>all four</em> independent evaluators (human listeners, Gemini 4 Neon, GPT-6.3 Astra, and Qwen2.5-Omni-7B), while one-step Amadeus-S collapses into unrequested instrument hallucinations (shown in red).
+      </p>
+
+      <!-- Prompt I -->
+      <div class="showcase-block">
+        <div class="showcase-header">
+          <div class="showcase-title">Caption I &mdash; C Minor Acoustic Guitar &amp; Electronic Drums</div>
+          <span class="pill pill-ours">4/4 Evaluator Consensus &middot; Human 7:3 &middot; Neon 3/3 &middot; Astra 3/3</span>
+        </div>
+        <div class="caption-quote">
+          &ldquo;A melodic and relaxing classical piece with electronic elements, featuring an acoustic guitar and drums. The song is in the key of C minor, has a fast tempo, and is written in 4/4 time signature. The chord progression includes Cm, Ebm6, Ab, B, and Fm6.&rdquo;
+        </div>
+        <div class="inst-chips">
+          <span class="chip-label">Requested Ensemble:</span>
+          <span class="pill pill-gold">Acoustic Guitar</span>
+          <span class="pill pill-gold">Drums</span>
+          <span class="pill pill-muted">C minor &middot; 4/4 &middot; Fast</span>
+        </div>
+        <img class="roll-img" src="assets/figs/s2_p1_roll.png" alt="Caption I Piano Roll Comparison" />
+        <div class="audio-grid-3">
+          <div class="track-card ours" data-src="assets/audio/s2_p1_sk1.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Text-ShiKuang (T=1)</div>
+                <div class="track-sub">131.9 notes/s &middot; Clean guitar &amp; drums, crisp minor groove</div>
+              </div>
+              <span class="pill pill-ours">Ours &middot; 1-Pass</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card" data-src="assets/audio/s2_p1_ama8.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Amadeus-S (T=8)</div>
+                <div class="track-sub">19.1 notes/s (6.9&times; slower) &middot; Pretrained 8-step baseline</div>
+              </div>
+              <span class="pill pill-muted">8-Step</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card fail" data-src="assets/audio/s2_p1_ama1.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Amadeus-S (T=1)</div>
+                <div class="track-sub">45.3 notes/s &middot; Severe unrequested instrument hallucination</div>
+              </div>
+              <span class="pill pill-red">0/30 AI Wins</span>
+            </div>
+            <div class="player"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompt II -->
+      <div class="showcase-block">
+        <div class="showcase-header">
+          <div class="showcase-title">Caption II &mdash; Five-Instrument D Minor Brass, Strings &amp; Marimba Ensemble</div>
+          <span class="pill pill-ours">4/4 Evaluator Consensus &middot; Neon 3/3 &middot; Astra 3/3 &middot; Qwen 2/3</span>
+        </div>
+        <div class="caption-quote">
+          &ldquo;This lengthy pop and electronic composition, set in D minor, exudes a melodic and uplifting atmosphere. The brass section, string ensemble, electric piano, marimba, and acoustic bass come together to create a rich tapestry of sound... marked Largo.&rdquo;
+        </div>
+        <div class="inst-chips">
+          <span class="chip-label">Requested Ensemble (5):</span>
+          <span class="pill pill-gold">Brass Section</span>
+          <span class="pill pill-gold">String Ensemble</span>
+          <span class="pill pill-gold">Electric Piano</span>
+          <span class="pill pill-gold">Marimba</span>
+          <span class="pill pill-gold">Acoustic Bass</span>
+        </div>
+        <img class="roll-img" src="assets/figs/s2_p2_roll.png" alt="Caption II Piano Roll Comparison" />
+        <div class="audio-grid-3">
+          <div class="track-card ours" data-src="assets/audio/s2_p2_sk1.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Text-ShiKuang (T=1)</div>
+                <div class="track-sub">Realizes full 5-part ensemble cleanly via Song Plan</div>
+              </div>
+              <span class="pill pill-ours">Ours &middot; 1-Pass</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card" data-src="assets/audio/s2_p2_ama8.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Amadeus-S (T=8)</div>
+                <div class="track-sub">Omits requested instruments &middot; 6.9&times; slower</div>
+              </div>
+              <span class="pill pill-muted">8-Step</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card fail" data-src="assets/audio/s2_p2_ama1.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Amadeus-S (T=1)</div>
+                <div class="track-sub">Chaotic multi-program bursts under 1-step decoding</div>
+              </div>
+              <span class="pill pill-red">Collapse</span>
+            </div>
+            <div class="player"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompt III -->
+      <div class="showcase-block">
+        <div class="showcase-header">
+          <div class="showcase-title">Caption III &mdash; Five-Instrument D Major Choir, Banjo &amp; Cello Soundtrack</div>
+          <span class="pill pill-ours">4/4 Consensus &middot; Human 11:3 (79%) &middot; Neon/Astra/Qwen Majority</span>
+        </div>
+        <div class="caption-quote">
+          &ldquo;A cheerful and inspiring Christmas soundtrack featuring a choir, banjo, acoustic bass, piano, and cello, set in the key of D major with a lively Presto tempo and 4/4 time signature, revolving around the chords A, D, and Bm throughout the song.&rdquo;
+        </div>
+        <div class="inst-chips">
+          <span class="chip-label">Requested Ensemble (5):</span>
+          <span class="pill pill-gold">Choir Aahs</span>
+          <span class="pill pill-gold">Banjo</span>
+          <span class="pill pill-gold">Acoustic Bass</span>
+          <span class="pill pill-gold">Piano</span>
+          <span class="pill pill-gold">Cello</span>
+        </div>
+        <img class="roll-img" src="assets/figs/s2_p3_roll.png" alt="Caption III Piano Roll Comparison" />
+        <div class="audio-grid-3">
+          <div class="track-card ours" data-src="assets/audio/s2_p3_sk1.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Text-ShiKuang (T=1)</div>
+                <div class="track-sub">Bright D-major timbre matching choir, banjo, piano &amp; strings</div>
+              </div>
+              <span class="pill pill-ours">Ours &middot; 1-Pass</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card" data-src="assets/audio/s2_p3_ama8.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Amadeus-S (T=8)</div>
+                <div class="track-sub">8-step pretrained baseline &middot; Sparser instrument coverage</div>
+              </div>
+              <span class="pill pill-muted">8-Step</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card fail" data-src="assets/audio/s2_p3_ama1.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Amadeus-S (T=1)</div>
+                <div class="track-sub">Dissonant pitch clusters &amp; spurious voices</div>
+              </div>
+              <span class="pill pill-red">Collapse</span>
+            </div>
+            <div class="player"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: Conditioning Direction & Bidirectional Voice Control       -->
+  <!-- ===================================================================== -->
+  <section class="chapter" id="sec-direction">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="sec-num">Section 03 &middot; Bidirectional Polyphonic Conditioning</span>
+          <h2 class="sec-title">Reversing the Conditioning Direction: Melody (C1) vs. Bass (C4)</h2>
+        </div>
+        <span class="sec-ref">Paper &sect;5.1 &middot; Fig. 5 &amp; Fig. 6a,b</span>
+      </div>
+      <p class="sec-lead">
+        In a descending-pitch serial decoder, a supplied melody precedes every lower voice, whereas a supplied bass arrives <em>too late</em> to guide upper parts—dropping consonance from 87.1% to <strong>73.4%</strong>. Meanwhile, a parallel Transformer trained without partial masks cannot exploit observed notes in a single pass (<strong>73.2% / 73.7%</strong>). Training on partial grids lets ShiKuang consult <em>either</em> supplied voice from the very first pass, achieving <strong>85.6% (C1)</strong> and <strong>85.9% (C4, +12.5 pp over Serial AR)</strong>. Listen directly to the exact excerpts from Figure 6(a,b) and our blinded Track C winner below.
+      </p>
+
+      <div class="fig-frame" style="margin-bottom: 1.5rem;">
+        <img src="assets/figs/fig5_directions.png" alt="Figure 5: Five-way decoder paradigm comparison" />
+        <div class="fig-caption">
+          <strong>Figure 5 — Controlled Five-Way Inner Decoder Comparison.</strong> Matched 127M outer backbone, harmonic plan, memory, and training budget on SOD. Only masked bidirectional decoders maintain high consonance in both top-down (C1) and bottom-up (C4) conditioning.
+        </div>
+      </div>
+
+      <!-- C1 Lead-Locked -->
+      <div class="showcase-block">
+        <div class="showcase-header">
+          <div class="showcase-title">Task C1 &mdash; Lead-Locked Accompaniment (Top-Down)</div>
+          <span class="pill pill-ours">Exact Figure 6(a) Excerpt &middot; +25 pp Consonance over NAR-Trans</span>
+        </div>
+        <p class="sec-lead" style="margin-bottom: 1.0rem; font-size: 0.87rem;">
+          First hear the isolated fixed melody (gold), then compare the parallel Transformer baseline (which overwrites the melody post-hoc without conditioning accompaniment on it) against ShiKuang's consonant orchestral harmonization.
+        </p>
+        <div class="audio-grid-3" style="margin-bottom: 1.0rem;">
+          <div class="track-card cond" data-src="assets/audio/s3_c1a_input.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Input: Fixed Melody Only</div>
+                <div class="track-sub">Piece A (Fig. 6a) &middot; Held-out top voice locked in Row 0</div>
+              </div>
+              <span class="pill pill-gold">Condition</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card fail" data-src="assets/audio/s3_c1a_nar.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Baseline: NAR-Trans</div>
+                <div class="track-sub">65% consonance in Fig. 6a &middot; Frequent clashes against lead</div>
+              </div>
+              <span class="pill pill-red">65% Cons.</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card ours" data-src="assets/audio/s3_c1a_sk.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">ShiKuang (Ours)</div>
+                <div class="track-sub">90% consonance in Fig. 6a &middot; Cohesive harmonic accompaniment</div>
+              </div>
+              <span class="pill pill-ours">90% Cons.</span>
+            </div>
+            <div class="player"></div>
+          </div>
+        </div>
+
+        <div class="audio-grid-3">
+          <div class="track-card cond" data-src="assets/audio/s3_c1b_input.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Input: Lyrical Lead Only</div>
+                <div class="track-sub">Piece B &middot; Expressive high-register orchestral melody</div>
+              </div>
+              <span class="pill pill-gold">Condition</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card fail" data-src="assets/audio/s3_c1b_nar.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Baseline: NAR-Trans</div>
+                <div class="track-sub">Uncoordinated lower voices clashing with the melody</div>
+              </div>
+              <span class="pill pill-red">Baseline</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card ours" data-src="assets/audio/s3_c1b_sk.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">ShiKuang (Ours)</div>
+                <div class="track-sub">Smooth voice-leading &amp; warm layered accompaniment</div>
+              </div>
+              <span class="pill pill-ours">Ours</span>
+            </div>
+            <div class="player"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C4 Bass Harmonization -->
+      <div class="showcase-block">
+        <div class="showcase-header">
+          <div class="showcase-title">Task C4 &mdash; Bottom-Up Bass Harmonization (Reversed Direction)</div>
+          <span class="pill pill-ours">Exact Figure 6(b) + Blind Study Winner &middot; +26 pp over Serial AR</span>
+        </div>
+        <p class="sec-lead" style="margin-bottom: 1.0rem; font-size: 0.87rem;">
+          Here the lowest voice is locked in the final row. A top-down serial autoregressive decoder must commit to all upper notes <em>before</em> observing the bass, causing audible harmonic clashes; ShiKuang attends bidirectionally to the fixed bass from pass one.
+        </p>
+        <div class="audio-grid-3" style="margin-bottom: 1.0rem;">
+          <div class="track-card cond" data-src="assets/audio/s3_c4a_input.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Input: Fixed Bass Only</div>
+                <div class="track-sub">Piece A (Fig. 6b) &middot; Walking orchestral bass line locked</div>
+              </div>
+              <span class="pill pill-gold">Condition</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card fail" data-src="assets/audio/s3_c4a_sar.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Baseline: Serial Inner AR</div>
+                <div class="track-sub">70% consonance in Fig. 6b &middot; Blind to bass until last row</div>
+              </div>
+              <span class="pill pill-red">70% Cons.</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card ours" data-src="assets/audio/s3_c4a_sk.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">ShiKuang (Ours)</div>
+                <div class="track-sub">96% consonance in Fig. 6b &middot; Upper voices lock to every bass step</div>
+              </div>
+              <span class="pill pill-ours">96% Cons.</span>
+            </div>
+            <div class="player"></div>
+          </div>
+        </div>
+
+        <div class="audio-grid-3">
+          <div class="track-card cond" data-src="assets/audio/s3_c4b_input.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Input: Fixed Bass Only</div>
+                <div class="track-sub">Piece B (Track C Blind Winner) &middot; Shared bass line</div>
+              </div>
+              <span class="pill pill-gold">Condition</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card fail" data-src="assets/audio/s3_c4b_sar.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Baseline: Serial Inner AR</div>
+                <div class="track-sub">Lost blindly to ShiKuang across Human (3:8), Neon (0:2) &amp; Astra (0:2)</div>
+              </div>
+              <span class="pill pill-red">Baseline</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card ours" data-src="assets/audio/s3_c4b_sk.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">ShiKuang (Ours)</div>
+                <div class="track-sub">Unanimous blind winner &middot; Human 8:3, Neon 2/2, Astra 2/2</div>
+              </div>
+              <span class="pill pill-ours">Unanimous Win</span>
+            </div>
+            <div class="player"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: Zero-Shot Harmonic & Ensemble Control                      -->
+  <!-- ===================================================================== -->
+  <section class="chapter" id="sec-control">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="sec-num">Section 04 &middot; Zero-Shot Harmonic &amp; Orchestration Control</span>
+          <h2 class="sec-title">Chord Progressions (C2) &amp; Ensemble Specification (C3)</h2>
+        </div>
+        <span class="sec-ref">Paper &sect;5.3&ndash;5.4 &middot; Fig. 6 &amp; Table 12</span>
+      </div>
+      <p class="sec-lead">
+        Without any task-specific fine-tuning, the exact same unconditional ShiKuang checkpoint accepts arbitrary time-varying chord progressions in its harmonic header (placing <strong>73.4%</strong> of notes inside the target triad and <strong>95.5%</strong> inside its scale on SOD) and arbitrary instrument palettes via vocabulary masking (<strong>100% adherence</strong> with idiomatic voice registers). Inspect Figure 6 below and audition the exact paired baseline-versus-ShiKuang excerpts from Panels (c) and (d).
+      </p>
+
+      <div class="fig-frame" style="margin-bottom: 1.5rem;">
+        <img src="assets/figs/fig6_controls.png" alt="Figure 6: Paired 2x4 Zero-Shot Control vs Baselines" />
+        <div class="fig-caption">
+          <strong>Figure 6 — Zero-Shot Control Compared Against Baselines.</strong> Paired 8-second SOD excerpts under matched conditions, time windows, and pitch ranges (top: baselines; bottom: ShiKuang). Gold marks the given constraint, teal marks target-satisfying notes, and red marks violations.
+        </div>
+      </div>
+
+      <div class="audio-grid-2">
+        <!-- C2 Chord Control -->
+        <div class="showcase-block" style="margin-bottom: 0;">
+          <div class="showcase-header">
+            <div class="showcase-title">Task C2 &mdash; Time-Varying Chord Progression</div>
+            <span class="pill pill-gold">B&#9837; &rarr; E&#9837; &rarr; Cm</span>
+          </div>
+          <p class="track-sub" style="margin-bottom: 0.9rem; font-size: 0.82rem;">
+            Exact Figure 6(c) window: removing the explicit chord plan yields only <strong>9%</strong> triad match across B&#9837; &rarr; E&#9837; &rarr; Cm, whereas clamping ShiKuang's harmonic plan achieves <strong>91%</strong> crisp chord-tone alignment.
+          </p>
+          <div class="audio-grid-2" style="gap: 0.75rem;">
+            <div class="track-card fail" data-src="assets/audio/s4_c2_m0.mp3">
+              <div class="track-top">
+                <div>
+                  <div class="track-name">Baseline: No Chord Plan</div>
+                  <div class="track-sub">Ablation M0 &middot; Drifts off target key</div>
+                </div>
+                <span class="pill pill-red">9% Triad</span>
+              </div>
+              <div class="player"></div>
+            </div>
+            <div class="track-card ours" data-src="assets/audio/s4_c2_sk.mp3">
+              <div class="track-top">
+                <div>
+                  <div class="track-name">ShiKuang (Ours)</div>
+                  <div class="track-sub">Tracks every chord transition cleanly</div>
+                </div>
+                <span class="pill pill-ours">91% Triad</span>
+              </div>
+              <div class="player"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- C3 Ensemble Control -->
+        <div class="showcase-block" style="margin-bottom: 0;">
+          <div class="showcase-header">
+            <div class="showcase-title">Task C3 &mdash; Zero-Shot Chamber Trio</div>
+            <span class="pill pill-gold">Flute &middot; Violin &middot; Cello</span>
+          </div>
+          <p class="track-sub" style="margin-bottom: 0.9rem; font-size: 0.82rem;">
+            Exact Figure 6(d) window: unconstrained orchestral generation scatters notes across six brass/woodwind tracks (<strong>16%</strong> in target trio); ShiKuang C3 attains <strong>100%</strong> membership with clean high/mid/low register division.
+          </p>
+          <div class="audio-grid-2" style="gap: 0.75rem;">
+            <div class="track-card fail" data-src="assets/audio/s4_c3_nomask.mp3">
+              <div class="track-top">
+                <div>
+                  <div class="track-name">Baseline: No Mask</div>
+                  <div class="track-sub">6 orchestral brass/reed instruments</div>
+                </div>
+                <span class="pill pill-red">16% Trio</span>
+              </div>
+              <div class="player"></div>
+            </div>
+            <div class="track-card ours" data-src="assets/audio/s4_c3_sk.mp3">
+              <div class="track-top">
+                <div>
+                  <div class="track-name">ShiKuang C3 (Ours)</div>
+                  <div class="track-sub">Pure Flute / Violin / Cello trio</div>
+                </div>
+                <span class="pill pill-ours">100% Trio</span>
+              </div>
+              <div class="player"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 5: Long-Form Continuity Over 4,096 Notes                      -->
+  <!-- ===================================================================== -->
+  <section class="chapter" id="sec-long">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="sec-num">Section 05 &middot; Long-Form Generation</span>
+          <h2 class="sec-title">Musical Continuity Far Beyond the Training Window</h2>
+        </div>
+        <span class="sec-ref">Paper &sect;5.5 &middot; Fig. 7</span>
+      </div>
+      <p class="sec-lead">
+        When extrapolating to <strong>4,096 notes</strong> (averaging <strong>8.7 minutes</strong> for four-step ShiKuang, nearly 3&times; its 512-slice training window), note-level models experience substantial harmonic decay (&minus;5.6% for REMI, &minus;8.7% for Compound Word), whereas ShiKuang maintains <strong>0.894</strong> consonance in the final quartile with minimal instrument drift (0.068 bits). Compare <strong>Opening (0:00)</strong> versus <strong>Late Movement (3:45)</strong> for the exact four pieces visualized in Figure 7(c&ndash;f).
+      </p>
+
+      <div class="fig-frame" style="margin-bottom: 1.4rem;">
+        <img src="assets/figs/fig7_longform.png" alt="Figure 7: Long-form consonance, drift, and 4-way 5-minute Chroma SSMs" />
+        <div class="fig-caption">
+          <strong>Figure 7 — Long-Form Continuity over 4,096 Notes on SOD.</strong> (a) Quartile consonance retention. (b) First-to-last quartile JSD for pitch-class and instrument distributions. (c&ndash;f) Matched 5-minute Chroma SSMs showing real symphonic structure, REMI loop/fade, Compound Word washout, and ShiKuang's multi-section harmonic return.
+        </div>
+      </div>
+
+      <div class="audio-grid-4">
+        <!-- GT -->
+        <div class="long-card">
+          <div class="long-card-head">
+            <span class="long-card-title">(c) Real GT Symphony</span>
+            <span class="pill pill-blue">Ref</span>
+          </div>
+          <div class="track-sub">10 insts &middot; PCE 2.95 &middot; Classical A&ndash;B&ndash;A&prime; form</div>
+          <div class="mini-slot" data-src="assets/audio/s5_gt_q1.mp3">
+            <div class="mini-slot-lbl"><span>Opening (Q1)</span><span>0:00 &ndash; 0:24</span></div>
+            <div class="player"></div>
+          </div>
+          <div class="mini-slot" data-src="assets/audio/s5_gt_q4.mp3">
+            <div class="mini-slot-lbl"><span>Late Section (Q4)</span><span>3:45 &ndash; 4:09</span></div>
+            <div class="player"></div>
+          </div>
+        </div>
+
+        <!-- REMI -->
+        <div class="long-card">
+          <div class="long-card-head">
+            <span class="long-card-title">(d) REMI</span>
+            <span class="pill pill-red">&minus;5.6%</span>
+          </div>
+          <div class="track-sub">Off-diagonal drift (Q1&ndash;Q4 sim 0.21) &amp; mid-piece loop</div>
+          <div class="mini-slot" data-src="assets/audio/s5_remi_q1.mp3">
+            <div class="mini-slot-lbl"><span>Opening (Q1)</span><span>0:00 &ndash; 0:24</span></div>
+            <div class="player"></div>
+          </div>
+          <div class="mini-slot" data-src="assets/audio/s5_remi_q4.mp3">
+            <div class="mini-slot-lbl"><span>Late Section (Q4)</span><span>3:45 &ndash; 4:09</span></div>
+            <div class="player"></div>
+          </div>
+        </div>
+
+        <!-- CPWord -->
+        <div class="long-card">
+          <div class="long-card-head">
+            <span class="long-card-title">(e) Compound Word</span>
+            <span class="pill pill-red">&minus;8.7%</span>
+          </div>
+          <div class="track-sub">Late-stage harmonic washout (Q4 cons. 0.73)</div>
+          <div class="mini-slot" data-src="assets/audio/s5_cpw_q1.mp3">
+            <div class="mini-slot-lbl"><span>Opening (Q1)</span><span>0:00 &ndash; 0:24</span></div>
+            <div class="player"></div>
+          </div>
+          <div class="mini-slot" data-src="assets/audio/s5_cpw_q4.mp3">
+            <div class="mini-slot-lbl"><span>Late Section (Q4)</span><span>3:45 &ndash; 4:09</span></div>
+            <div class="player"></div>
+          </div>
+        </div>
+
+        <!-- ShiKuang -->
+        <div class="long-card ours">
+          <div class="long-card-head">
+            <span class="long-card-title">(f) ShiKuang (T=4)</span>
+            <span class="pill pill-ours">Ours</span>
+          </div>
+          <div class="track-sub">8 insts &middot; PCE 3.02 &middot; Cons. &gt;0.90 across all 4 quarters</div>
+          <div class="mini-slot" data-src="assets/audio/s5_sk4_q1.mp3">
+            <div class="mini-slot-lbl"><span>Opening (Q1)</span><span>0:00 &ndash; 0:24</span></div>
+            <div class="player"></div>
+          </div>
+          <div class="mini-slot" data-src="assets/audio/s5_sk4_q4.mp3">
+            <div class="mini-slot-lbl"><span>Recapitulation (Q4)</span><span>3:45 &ndash; 4:09</span></div>
+            <div class="player"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 6: Blinded Human & Multi-Family Native Audio-LLM Evaluation   -->
+  <!-- ===================================================================== -->
+  <section class="chapter" id="sec-listening">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="sec-num">Section 06 &middot; Perceptual Verification</span>
+          <h2 class="sec-title">Blinded Human Study &amp; Three-Family Audio-LLM Judges</h2>
+        </div>
+        <span class="sec-ref">Paper &sect;6 &middot; Table 4 &amp; Appendices H&ndash;I</span>
+      </div>
+      <p class="sec-lead">
+        We corroborate objective metrics with a blinded listening study (45 complete submissions) and three independent native-audio multimodal model families evaluated on the exact same loudness-normalized MP3 pool using cyclic three-way slot rotations (Track B) and bidirectional order swaps (Track C): <strong>Gemini 4 Neon</strong>, <strong>GPT-6.3 Astra</strong>, and open-weight <strong>Qwen2.5-Omni-7B</strong>. All four evaluators independently rank a ShiKuang variant first among generators and confirm strong advantages over one-step Amadeus-S and serial inner decoding.
+      </p>
+
+      <div class="table-wrap">
+        <table class="academic">
+          <thead>
+            <tr>
+              <th>Task &amp; System (Denoising Steps)</th>
+              <th>Human Listeners</th>
+              <th>Gemini 4 Neon</th>
+              <th>GPT-6.3 Astra</th>
+              <th>Qwen2.5-Omni-7B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="5">Track A &mdash; Unconditional Overall Quality on SOD (1&ndash;5 MOS)</td></tr>
+            <tr><td>Reference Music (Real GT)</td><td>4.078</td><td>3.625</td><td>3.875</td><td>4.250</td></tr>
+            <tr class="hl"><td><strong>ShiKuang (T=1)</strong></td><td class="best">4.022</td><td class="best">3.875</td><td class="best">3.750</td><td>3.875</td></tr>
+            <tr class="hl"><td><strong>ShiKuang (T=4)</strong></td><td>3.956</td><td>3.375</td><td class="best">3.750</td><td class="best">4.125</td></tr>
+            <tr><td>REMI</td><td>3.844</td><td>3.250</td><td>3.500</td><td>4.000</td></tr>
+            <tr><td>Amadeus* (T=1)</td><td>3.133</td><td>1.250</td><td>2.625</td><td>3.750</td></tr>
+
+            <tr class="group-row"><td colspan="5">Track B &mdash; Text-to-MIDI Caption Choice Votes (Totals: 180 Human / 30 Cyclic Runs per Model)</td></tr>
+            <tr class="hl"><td><strong>Text-ShiKuang (T=1)</strong></td><td class="best">91 (50.6%)</td><td>13 (43.3%)</td><td>14 (46.7%)</td><td class="best">14 (46.7%)</td></tr>
+            <tr><td>Amadeus-S (T=8)</td><td>69 (38.3%)</td><td class="best">17 (56.7%)</td><td class="best">16 (53.3%)</td><td class="best">14 (46.7%)</td></tr>
+            <tr><td>Amadeus-S (T=1)</td><td>20 (11.1%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>2 (6.7%)</td></tr>
+
+            <tr class="group-row"><td colspan="5">Track C &mdash; Bottom-Up Bass Harmonization A/B (180 Human Votes / 8 Order-Consistent Pairs per Model)</td></tr>
+            <tr class="hl"><td><strong>ShiKuang (T=4)</strong></td><td class="best">79 (60.3% dec.)</td><td class="best">5 / 7 stable</td><td class="best">4 / 5 stable</td><td class="best">1 / 1 stable</td></tr>
+            <tr><td>Serial Inner AR</td><td>52</td><td>2</td><td>1</td><td>0</td></tr>
+            <tr><td>Listener Tie / Model Order Reversal</td><td>49 ties</td><td>1 reversal</td><td>3 reversals</td><td>7 reversals</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 7: Anonymous Code Artifact                                    -->
+  <!-- ===================================================================== -->
+  <section class="chapter" id="sec-code" style="border-bottom: none;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="sec-num">Section 07 &middot; Reproducibility</span>
+          <h2 class="sec-title">Anonymous Open-Source Code Release</h2>
+        </div>
+        <span class="sec-ref">MIT License &middot; Double-Blind Artifact</span>
+      </div>
+      <p class="sec-lead">
+        The accompanying anonymized repository packages the sparse-onset 2D slice codec, ShiKuang and Text-ShiKuang PyTorch implementations, matched 1D baselines, five-way inner-decoder evaluation matrix, 4,096-note long-horizon suite, and the unified multi-family native Audio-LLM-as-a-Judge harness.
+      </p>
+
+      <div class="audio-grid-2">
+        <pre class="code-box"><span class="code-c"># Clean modular package structure</span>
+ShiKuang_Release/
+├── shikuang/
+│   ├── representation.py   <span class="code-c"># Sparse-onset 2D slice codec &amp; chord extraction</span>
+│   ├── model.py            <span class="code-c"># Outer RoPE Planner + M^3 + Inner Masked Diffusion</span>
+│   ├── text_model.py       <span class="code-c"># Text-ShiKuang (Flan-T5 + Song Plan + CFG)</span>
+│   ├── metrics.py          <span class="code-c"># OA, consonance, scale consistency &amp; piano-rolls</span>
+│   └── synth.py            <span class="code-c"># FluidSynth -&gt; -16 LUFS MP3 studio rendering</span>
+├── scripts/
+│   ├── train_unconditional.py
+│   ├── train_text2midi.py
+│   ├── eval_paradigm_matrix.py
+│   └── eval_long_horizon.py
+└── audio_judge/            <span class="code-c"># Unified blind native-audio LLM judge suite</span></pre>
+
+        <pre class="code-box"><span class="code-c"># Quickstart: install &amp; run unconditional + zero-shot C1-C4</span>
+<span class="code-k">pip install</span> -r requirements.txt &amp;&amp; <span class="code-k">pip install</span> -e .
+
+<span class="code-c"># Train ShiKuang on SOD (127.7M params, 512 onset slices)</span>
+<span class="code-k">python</span> scripts/train_unconditional.py \
+    --data_dir ./dataset/slices2d_SOD \
+    --vocab_path ./vocab/vocab_SOD.json \
+    --use_chord_plan --use_prev_notes --use_bar_anchor \
+    --use_global_memory --use_future_chords
+
+<span class="code-c"># Reproduce open-weight Qwen2.5-Omni-7B blind audio evaluation</span>
+<span class="code-k">python</span> audio_judge/run_judge.py \
+    --backend qwen25_omni --model Qwen/Qwen2.5-Omni-7B</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>ShiKuang: Autoregressive in Time, Parallel in Polyphony</strong> &middot; Anonymous Supplementary Showcase</p>
+    <p>All audio samples are synthesized deterministically from symbolic MIDI using an identical General MIDI SoundFont at 44.1 kHz, loudness-normalized to &minus;16 LUFS, with all container metadata stripped for double-blind review.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const PLAY_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 2.8a.7.7 0 0 1 1.05-.6l8.2 5.2a.7.7 0 0 1 0 1.2l-8.2 5.2a.7.7 0 0 1-1.05-.6V2.8z"/></svg>';
+  const PAUSE_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx="0.8"/><rect x="9.3" y="2.5" width="3.2" height="11" rx="0.8"/></svg>';
+
+  let activeAudio = null;
+  let activeHost = null;
+
+  function fmt(sec) {
+    if (!isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function stopActive() {
+    if (activeAudio) {
+      activeAudio.pause();
+      if (activeHost) {
+        activeHost.classList.remove('playing');
+        const btn = activeHost.querySelector('.play-btn');
+        if (btn) btn.innerHTML = PLAY_SVG;
+      }
+      activeAudio = null;
+      activeHost = null;
+    }
+  }
+
+  document.querySelectorAll('[data-src]').forEach(function (host) {
+    const src = host.getAttribute('data-src');
+    const slot = host.querySelector('.player');
+    if (!slot || !src) return;
+
+    const audio = new Audio();
+    audio.preload = 'metadata';
+    audio.src = src;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'play-btn';
+    btn.setAttribute('aria-label', 'Play or pause excerpt');
+    btn.innerHTML = PLAY_SVG;
+
+    const progWrap = document.createElement('div');
+    progWrap.className = 'prog-wrap';
+
+    const progBar = document.createElement('div');
+    progBar.className = 'prog-bar';
+    const progFill = document.createElement('div');
+    progFill.className = 'prog-fill';
+    progBar.appendChild(progFill);
+
+    const timeRow = document.createElement('div');
+    timeRow.className = 'time-row';
+    const curEl = document.createElement('span');
+    curEl.textContent = '0:00';
+    const durEl = document.createElement('span');
+    durEl.textContent = '0:22';
+    timeRow.appendChild(curEl);
+    timeRow.appendChild(durEl);
+
+    progWrap.appendChild(progBar);
+    progWrap.appendChild(timeRow);
+    slot.appendChild(btn);
+    slot.appendChild(progWrap);
+
+    audio.addEventListener('loadedmetadata', function () {
+      if (isFinite(audio.duration)) durEl.textContent = fmt(audio.duration);
+    });
+
+    audio.addEventListener('timeupdate', function () {
+      curEl.textContent = fmt(audio.currentTime);
+      if (audio.duration > 0) {
+        progFill.style.width = Math.min(100, (audio.currentTime / audio.duration) * 100) + '%';
+      }
+    });
+
+    audio.addEventListener('ended', function () {
+      host.classList.remove('playing');
+      btn.innerHTML = PLAY_SVG;
+      progFill.style.width = '0%';
+      curEl.textContent = '0:00';
+      if (activeAudio === audio) {
+        activeAudio = null;
+        activeHost = null;
+      }
+    });
+
+    btn.addEventListener('click', function () {
+      if (activeAudio === audio && !audio.paused) {
+        stopActive();
+        return;
+      }
+      stopActive();
+      activeAudio = audio;
+      activeHost = host;
+      host.classList.add('playing');
+      btn.innerHTML = PAUSE_SVG;
+      audio.play().catch(function () { stopActive(); });
+    });
+
+    progBar.addEventListener('click', function (ev) {
+      const rect = progBar.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+      if (isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = frac * audio.duration;
+      }
+    });
+  });
+
+  // Corpus tabs
+  document.querySelectorAll('.tab-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      stopActive();
+      const target = b.getAttribute('data-tab');
+      document.querySelectorAll('.tab-btn').forEach(function (x) { x.classList.remove('active'); });
+      document.querySelectorAll('.tab-pane').forEach(function (p) { p.classList.remove('active'); });
+      b.classList.add('active');
+      const pane = document.getElementById(target);
+      if (pane) pane.classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>
