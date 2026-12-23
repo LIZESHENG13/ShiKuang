@@ -80,12 +80,12 @@ python scripts/train_unconditional.py     --data_dir ./dataset/slices2d_SOD     
 torchrun --nproc_per_node=2 scripts/train_text2midi.py     --data_dir ./dataset/slices2d_MidiCaps     --out_dir ./outputs/midicaps_text_shikuang     --max_steps 10000 --batch_size 8 --grad_accum 2 --cfg_drop_prob 0.1
 ```
 
-### 4. Controlled 5-Way Inner Decoder Comparison (Section 5.1)
+### 4. Controlled 5-Way Inner Decoder Comparison (Section 4.1)
 ```bash
 python scripts/eval_paradigm_matrix.py
 ```
 
-### 5. Reproducible Multi-Family Native Audio-LLM-as-a-Judge (Section 6)
+### 5. Reproducible Multi-Family Native Audio-LLM-as-a-Judge (Section 5)
 ```bash
 # Open-weight local native audio judge (Qwen2.5-Omni-7B)
 python audio_judge/run_judge.py     --backend qwen25_omni --model Qwen/Qwen2.5-Omni-7B     --judge-id qwen25_omni_7b --judge-name "Qwen2.5-Omni-7B" --temperature 0.0
@@ -96,6 +96,26 @@ OPENAI_API_KEY=... python audio_judge/run_judge.py     --backend openai_response
 # Unblind and compute agreement & slot-bias diagnostics
 python audio_judge/analyze_judges.py
 ```
+
+---
+
+## Summary of Main Results
+
+### Unconditional Generation Across Four Corpora (Table 1)
+
+| Model | SOD OA ↑ / FMD ↓ | LakhClean OA ↑ / FMD ↓ | POP909 OA ↑ / FMD ↓ | Pop1k7 OA ↑ / FMD ↓ | 4-Corpus Mean OA ↑ | Mean FMD ↓ | Speed (notes/s) ↑ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| *Real vs. real* | *0.9157 / —* | *0.9105 / 2.75* | *0.9559 / 2.66* | *0.9150 / 1.08* | *0.9243* | *—* | *—* |
+| REMI | 0.8713 / 13.98 | 0.8754 / 15.64 | 0.9008 / **4.76** | 0.8827 / 2.48 | 0.8825 | 9.21 | 18.2 |
+| Compound Word | 0.8728 / 7.53 | 0.8828 / 22.50 | 0.8254 / 40.81 | 0.8477 / **2.16** | 0.8572 | 18.25 | 46.7 |
+| MMT | 0.8341 / 14.47 | 0.8433 / 151.6 | 0.7967 / 119.5 | 0.7663 / 5.33 | 0.8101 | 72.71 | 52.8 |
+| NMT | 0.7717 / 22.71 | 0.7708 / 223.3 | **0.9344** / 23.52 | 0.9005 / 8.29 | 0.8444 | 69.45 | 26.3 |
+| Amadeus* ($T=1$) | 0.8095 / 285.0 | 0.7681 / 1043 | 0.8983 / 562.0 | 0.9071 / 20.16 | 0.8458 | 477.5 | 44.8 |
+| **ShiKuang ($T=4$)** | **0.8970** / 7.26 | 0.8642 / 9.35 | 0.9280 / 9.26 | 0.9067 / 2.86 | **0.8990** | 7.18 | 46.9 |
+| **ShiKuang ($T=2$)** | 0.8666 / **3.81** | **0.8898** / 9.11 | 0.8945 / 11.00 | **0.9222** / 3.32 | 0.8933 | **6.81** | 63.3 |
+| **ShiKuang ($T=1$)** | 0.8929 / 6.26 | 0.8451 / **9.00** | 0.8959 / 10.92 | 0.9100 / 4.24 | 0.8860 | 7.61 | **89.5** |
+
+*(Piano corpora POP909 & Pop1k7 average 4 non-constant attributes—pitch class, absolute pitch, duration, and onset polyphony—matching `shikuang/metrics.py`.)*
 
 ---
 

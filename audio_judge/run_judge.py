@@ -13,16 +13,16 @@ Supported backends:
 
 Examples:
   # OpenAI GPT-4o-Audio (supports custom --base-url relay too)
-  OPENAI_API_KEY=sk-... python run_external_judge.py --backend openai_audio \
+  OPENAI_API_KEY=... python audio_judge/run_judge.py --backend openai_audio \
       --model gpt-4o-audio-preview --judge-id gpt4o_audio --judge-name "GPT-4o-Audio"
 
   # Official Gemini API
-  GEMINI_API_KEY=... python run_external_judge.py --backend gemini_api \
+  GEMINI_API_KEY=... python audio_judge/run_judge.py --backend gemini_api \
       --model gemini-2.5-pro --judge-id gemini_25_pro --judge-name "Gemini 2.5 Pro"
 
-  # Local open-weight Qwen2-Audio-7B-Instruct on GPU
-  python run_external_judge.py --backend qwen2_audio \
-      --model Qwen/Qwen2-Audio-7B-Instruct --judge-id qwen2_audio_7b --judge-name "Qwen2-Audio-7B"
+  # Local open-weight Qwen2.5-Omni-7B on GPU
+  python audio_judge/run_judge.py --backend qwen25_omni \
+      --model Qwen/Qwen2.5-Omni-7B --judge-id qwen25_omni_7b --judge-name "Qwen2.5-Omni-7B"
 """
 
 import argparse

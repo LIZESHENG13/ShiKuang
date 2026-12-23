@@ -739,16 +739,16 @@
           <span class="sec-num">Section 01 &middot; Unconditional Generation</span>
           <h2 class="sec-title">Cross-Dataset Fidelity &amp; Quality&ndash;Efficiency Frontier</h2>
         </div>
-        <span class="sec-ref">Paper &sect;4.1&ndash;4.2 &middot; Table 1 &amp; Fig. 3</span>
+        <span class="sec-ref">Paper &sect;3.1&ndash;3.2 &middot; Table 1 &amp; Fig. 3</span>
       </div>
       <p class="sec-lead">
-        Across four symbolic corpora spanning orchestral scores (SOD), multi-track bands (LakhClean), and piano arrangements (POP909, Pop1k7), ShiKuang reaches <strong>0.9072 mean overlap</strong> (FMD 7.18) at <em>T</em>=4 and <strong>0.8957</strong> at <em>T</em>=1 (89.5 notes/s, 4.9&times; faster than REMI). Below, audition representative generations across all four domains—including top-rated orchestral clips from our blinded listening study alongside one-step note-level diffusion (Amadeus*), which suffers severe register and ensemble collapse.
+        Across four symbolic corpora spanning orchestral scores (SOD), multi-track bands (LakhClean), and piano arrangements (POP909, Pop1k7), ShiKuang reaches <strong>0.8990 mean overlap</strong> (FMD 7.18) at <em>T</em>=4 and <strong>0.8860</strong> at <em>T</em>=1 (89.5 notes/s, 4.9&times; faster than REMI). Below, audition representative generations across all four domains—including top-rated orchestral clips from our blinded listening study alongside one-step note-level diffusion (Amadeus*), which suffers severe register and ensemble collapse.
       </p>
 
-      <div class="fig-frame" style="margin-bottom: 1.5rem; max-width: 720px;">
+      <div class="fig-frame" style="margin-bottom: 1.5rem;">
         <img src="assets/figs/fig3_frontier.png" alt="Figure 3: Quality-Efficiency Frontier" />
         <div class="fig-caption">
-          <strong>Figure 3 — Quality&ndash;Efficiency Frontier.</strong> Four-corpus mean overlap versus single-stream throughput (top) and MidiCaps instrument F1 versus speed (bottom).
+          <strong>Figure 3 — Quality&ndash;Efficiency Frontier.</strong> Four-corpus mean overlap versus single-stream throughput (a) and MidiCaps instrument F1 versus speed (b).
         </div>
       </div>
 
@@ -882,7 +882,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">ShiKuang (T=4)</div>
-                <div class="track-sub">OA 0.942 &middot; FMD 9.26 &middot; Expressive left/right phrasing</div>
+                <div class="track-sub">OA 0.928 &middot; FMD 9.26 &middot; Expressive left/right phrasing</div>
               </div>
               <span class="pill pill-ours">Ours &middot; T=4</span>
             </div>
@@ -892,7 +892,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">REMI (Baseline)</div>
-                <div class="track-sub">OA 0.921 &middot; FMD 4.76 &middot; Sequential token decoding</div>
+                <div class="track-sub">OA 0.901 &middot; FMD 4.76 &middot; Sequential token decoding</div>
               </div>
               <span class="pill pill-muted">Baseline</span>
             </div>
@@ -902,7 +902,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus* (T=5)</div>
-                <div class="track-sub">OA 0.841 &middot; FMD 174.1 &middot; Timing &amp; register drift</div>
+                <div class="track-sub">OA 0.801 &middot; FMD 174.1 &middot; Timing &amp; register drift</div>
               </div>
               <span class="pill pill-red">Degraded</span>
             </div>
@@ -928,7 +928,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">ShiKuang (T=2)</div>
-                <div class="track-sub">Best OA 0.938 &middot; FMD 3.32 &middot; Fluid accompaniment</div>
+                <div class="track-sub">Best OA 0.922 &middot; FMD 3.32 &middot; Fluid accompaniment</div>
               </div>
               <span class="pill pill-ours">Ours &middot; #1 OA</span>
             </div>
@@ -938,7 +938,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">NMT (Baseline)</div>
-                <div class="track-sub">OA 0.920 &middot; FMD 8.29 &middot; Nested sub-token decoder</div>
+                <div class="track-sub">OA 0.901 &middot; FMD 8.29 &middot; Nested sub-token decoder</div>
               </div>
               <span class="pill pill-muted">ISMIR'24</span>
             </div>
@@ -948,7 +948,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus* (T=1)</div>
-                <div class="track-sub">OA 0.926 &middot; FMD 20.16 &middot; 4.8&times; higher joint FMD</div>
+                <div class="track-sub">OA 0.907 &middot; FMD 20.16 &middot; 4.8&times; higher joint FMD</div>
               </div>
               <span class="pill pill-red">High FMD</span>
             </div>
@@ -969,7 +969,7 @@
           <span class="sec-num">Section 02 &middot; Text-to-MIDI Conditioning</span>
           <h2 class="sec-title">Piece-Level Ensemble Planning from Natural Captions</h2>
         </div>
-        <span class="sec-ref">Paper &sect;4.3 &middot; Table 2 &amp; Fig. 3b</span>
+        <span class="sec-ref">Paper &sect;3.3 &middot; Table 2 &amp; Fig. 3b</span>
       </div>
       <p class="sec-lead">
         Trained solely on MidiCaps without external MIDI pretraining, <strong>Text-ShiKuang (<em>T</em>=1)</strong> predicts a piece-level instrument roster and pitch-class profile before the first onset—raising exact ensemble coverage from <strong>26.0% to 70.2%</strong> and F1 from <strong>73.4% to 78.4%</strong> over pretrained 8-step Amadeus-S at <strong>6.9&times; faster single-stream speed</strong> (131.9 vs. 19.1 notes/s). Below are three held-out test captions where one-pass Text-ShiKuang won across <em>all four</em> independent evaluators (human listeners, Gemini 4 Neon, GPT-6.3 Astra, and Qwen2.5-Omni-7B), while one-step Amadeus-S collapses into unrequested instrument hallucinations (shown in red).
@@ -1141,7 +1141,7 @@
           <span class="sec-num">Section 03 &middot; Bidirectional Polyphonic Conditioning</span>
           <h2 class="sec-title">Reversing the Conditioning Direction: Melody (C1) vs. Bass (C4)</h2>
         </div>
-        <span class="sec-ref">Paper &sect;5.1 &middot; Fig. 5 &amp; Fig. 6a,b</span>
+        <span class="sec-ref">Paper &sect;4.1 &middot; Fig. 5 &amp; Fig. 6a,b</span>
       </div>
       <p class="sec-lead">
         In a descending-pitch serial decoder, a supplied melody precedes every lower voice, whereas a supplied bass arrives <em>too late</em> to guide upper parts—dropping consonance from 87.1% to <strong>73.4%</strong>. Meanwhile, a parallel Transformer trained without partial masks cannot exploit observed notes in a single pass (<strong>73.2% / 73.7%</strong>). Training on partial grids lets ShiKuang consult <em>either</em> supplied voice from the very first pass, achieving <strong>85.6% (C1)</strong> and <strong>85.9% (C4, +12.5 pp over Serial AR)</strong>. Listen directly to the exact excerpts from Figure 6(a,b) and our blinded Track C winner below.
@@ -1318,7 +1318,7 @@
           <span class="sec-num">Section 04 &middot; Zero-Shot Harmonic &amp; Orchestration Control</span>
           <h2 class="sec-title">Chord Progressions (C2) &amp; Ensemble Specification (C3)</h2>
         </div>
-        <span class="sec-ref">Paper &sect;5.3&ndash;5.4 &middot; Fig. 6 &amp; Table 12</span>
+        <span class="sec-ref">Paper &sect;4.3&ndash;4.4 &middot; Fig. 6 &amp; Table 18</span>
       </div>
       <p class="sec-lead">
         Without any task-specific fine-tuning, the exact same unconditional ShiKuang checkpoint accepts arbitrary time-varying chord progressions in its harmonic header (placing <strong>73.4%</strong> of notes inside the target triad and <strong>95.5%</strong> inside its scale on SOD) and arbitrary instrument palettes via vocabulary masking (<strong>100% adherence</strong> with idiomatic voice registers). Inspect Figure 6 below and audition the exact paired baseline-versus-ShiKuang excerpts from Panels (c) and (d).
@@ -1411,7 +1411,7 @@
           <span class="sec-num">Section 05 &middot; Long-Form Generation</span>
           <h2 class="sec-title">Musical Continuity Far Beyond the Training Window</h2>
         </div>
-        <span class="sec-ref">Paper &sect;5.5 &middot; Fig. 7</span>
+        <span class="sec-ref">Paper &sect;4.5 &middot; Fig. 7</span>
       </div>
       <p class="sec-lead">
         When extrapolating to <strong>4,096 notes</strong> (averaging <strong>8.7 minutes</strong> for four-step ShiKuang, nearly 3&times; its 512-slice training window), note-level models experience substantial harmonic decay (&minus;5.6% for REMI, &minus;8.7% for Compound Word), whereas ShiKuang maintains <strong>0.894</strong> consonance in the final quartile with minimal instrument drift (0.068 bits). Compare <strong>Opening (0:00)</strong> versus <strong>Late Movement (3:45)</strong> for the exact four pieces visualized in Figure 7(c&ndash;f).
@@ -1506,10 +1506,10 @@
           <span class="sec-num">Section 06 &middot; Perceptual Verification</span>
           <h2 class="sec-title">Blinded Human Study &amp; Three-Family Audio-LLM Judges</h2>
         </div>
-        <span class="sec-ref">Paper &sect;6 &middot; Table 4 &amp; Appendices H&ndash;I</span>
+        <span class="sec-ref">Paper &sect;5 &middot; Table 4 &amp; Appendices J&ndash;K</span>
       </div>
       <p class="sec-lead">
-        We corroborate objective metrics with a blinded listening study (45 complete submissions) and three independent native-audio multimodal model families evaluated on the exact same loudness-normalized MP3 pool using cyclic three-way slot rotations (Track B) and bidirectional order swaps (Track C): <strong>Gemini 4 Neon</strong>, <strong>GPT-6.3 Astra</strong>, and open-weight <strong>Qwen2.5-Omni-7B</strong>. All four evaluators independently rank a ShiKuang variant first among generators and confirm strong advantages over one-step Amadeus-S and serial inner decoding.
+        We corroborate objective metrics with a blinded listening study (47 complete submissions) and three independent native-audio multimodal model families evaluated on the exact same loudness-normalized MP3 pool using cyclic three-way slot rotations (Track B) and bidirectional order swaps (Track C): <strong>Gemini 4 Neon</strong>, <strong>GPT-6.3 Astra</strong>, and open-weight <strong>Qwen2.5-Omni-7B</strong>. All four evaluators independently rank a ShiKuang variant first among generators and confirm strong advantages over one-step Amadeus-S and serial inner decoding.
       </p>
 
       <div class="table-wrap">
@@ -1525,21 +1525,21 @@
           </thead>
           <tbody>
             <tr class="group-row"><td colspan="5">Track A &mdash; Unconditional Overall Quality on SOD (1&ndash;5 MOS)</td></tr>
-            <tr><td>Reference Music (Real GT)</td><td>4.078</td><td>3.625</td><td>3.875</td><td>4.250</td></tr>
-            <tr class="hl"><td><strong>ShiKuang (T=1)</strong></td><td class="best">4.022</td><td class="best">3.875</td><td class="best">3.750</td><td>3.875</td></tr>
-            <tr class="hl"><td><strong>ShiKuang (T=4)</strong></td><td>3.956</td><td>3.375</td><td class="best">3.750</td><td class="best">4.125</td></tr>
-            <tr><td>REMI</td><td>3.844</td><td>3.250</td><td>3.500</td><td>4.000</td></tr>
-            <tr><td>Amadeus* (T=1)</td><td>3.133</td><td>1.250</td><td>2.625</td><td>3.750</td></tr>
+            <tr><td>Reference Music (Real GT)</td><td>4.074</td><td>3.625</td><td>3.875</td><td>4.250</td></tr>
+            <tr class="hl"><td><strong>ShiKuang (T=1)</strong></td><td class="best">4.032</td><td class="best">3.875</td><td class="best">3.750</td><td>3.875</td></tr>
+            <tr class="hl"><td><strong>ShiKuang (T=4)</strong></td><td>3.947</td><td>3.375</td><td class="best">3.750</td><td class="best">4.125</td></tr>
+            <tr><td>REMI</td><td>3.840</td><td>3.250</td><td>3.500</td><td>4.000</td></tr>
+            <tr><td>Amadeus* (T=1)</td><td>3.160</td><td>1.250</td><td>2.625</td><td>3.750</td></tr>
 
-            <tr class="group-row"><td colspan="5">Track B &mdash; Text-to-MIDI Caption Choice Votes (Totals: 180 Human / 30 Cyclic Runs per Model)</td></tr>
-            <tr class="hl"><td><strong>Text-ShiKuang (T=1)</strong></td><td class="best">91 (50.6%)</td><td>13 (43.3%)</td><td>14 (46.7%)</td><td class="best">14 (46.7%)</td></tr>
-            <tr><td>Amadeus-S (T=8)</td><td>69 (38.3%)</td><td class="best">17 (56.7%)</td><td class="best">16 (53.3%)</td><td class="best">14 (46.7%)</td></tr>
-            <tr><td>Amadeus-S (T=1)</td><td>20 (11.1%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>2 (6.7%)</td></tr>
+            <tr class="group-row"><td colspan="5">Track B &mdash; Text-to-MIDI Caption Choice Votes (Totals: 188 Human / 30 Cyclic Runs per Model)</td></tr>
+            <tr class="hl"><td><strong>Text-ShiKuang (T=1)</strong></td><td class="best">95 (50.5%)</td><td>13 (43.3%)</td><td>14 (46.7%)</td><td class="best">14 (46.7%)</td></tr>
+            <tr><td>Amadeus-S (T=8)</td><td>72 (38.3%)</td><td class="best">17 (56.7%)</td><td class="best">16 (53.3%)</td><td class="best">14 (46.7%)</td></tr>
+            <tr><td>Amadeus-S (T=1)</td><td>21 (11.2%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>2 (6.7%)</td></tr>
 
-            <tr class="group-row"><td colspan="5">Track C &mdash; Bottom-Up Bass Harmonization A/B (180 Human Votes / 8 Order-Consistent Pairs per Model)</td></tr>
-            <tr class="hl"><td><strong>ShiKuang (T=4)</strong></td><td class="best">79 (60.3% dec.)</td><td class="best">5 / 7 stable</td><td class="best">4 / 5 stable</td><td class="best">1 / 1 stable</td></tr>
-            <tr><td>Serial Inner AR</td><td>52</td><td>2</td><td>1</td><td>0</td></tr>
-            <tr><td>Listener Tie / Model Order Reversal</td><td>49 ties</td><td>1 reversal</td><td>3 reversals</td><td>7 reversals</td></tr>
+            <tr class="group-row"><td colspan="5">Track C &mdash; Bottom-Up Bass Harmonization A/B (188 Human Votes / 8 Order-Consistent Pairs per Model)</td></tr>
+            <tr class="hl"><td><strong>ShiKuang (T=4)</strong></td><td class="best">81 (59.1% dec.)</td><td class="best">5 / 7 stable</td><td class="best">4 / 5 stable</td><td class="best">1 / 1 stable</td></tr>
+            <tr><td>Serial Inner AR</td><td>56</td><td>2</td><td>1</td><td>0</td></tr>
+            <tr><td>Listener Tie / Model Order Reversal</td><td>51 ties</td><td>1 reversal</td><td>3 reversals</td><td>7 reversals</td></tr>
           </tbody>
         </table>
       </div>

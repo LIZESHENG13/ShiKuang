@@ -157,6 +157,8 @@ def evaluate_midi_dir(mid_dir: Path, gt_dists=None, max_files: int = 100):
         )
         oa_poly = histogram_oa(dists["slice_sizes"], gt_dists["slice_sizes"], bins=np.arange(1, 20))
         oa_inst = histogram_oa(dists["inst_progs"], gt_dists["inst_progs"], bins=np.arange(129))
+        is_single_inst = len(set(gt_dists["inst_progs"])) <= 1
+        oa_terms = [oa_pc, oa_pitch, oa_dur, oa_poly] if is_single_inst else [oa_pc, oa_pitch, oa_dur, oa_poly, oa_inst]
         stats.update(
             {
                 "oa_pc": oa_pc,
@@ -164,7 +166,7 @@ def evaluate_midi_dir(mid_dir: Path, gt_dists=None, max_files: int = 100):
                 "oa_dur": oa_dur,
                 "oa_poly": oa_poly,
                 "oa_inst": oa_inst,
-                "oa_avg": float(np.mean([oa_pc, oa_pitch, oa_dur, oa_poly, oa_inst])),
+                "oa_avg": float(np.mean(oa_terms)),
             }
         )
     return stats, dists
