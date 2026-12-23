@@ -53,7 +53,7 @@ Most symbolic music generators serialize polyphonic scores into 1D note sequence
 | :--- | :---: | :--- |
 | **Unconditional Speed & Fidelity** | **`89.5 notes/s`** ($T{=}1$) &middot; **`0.8990` Mean OA** ($T{=}4$) | **`4.9×`** faster than REMI (`18.2 n/s`) with higher 4-corpus OA (`0.8860` vs. `0.8825`) and lower FMD (`7.61` vs. `9.21`); lowest FMD **`6.81`** at $T{=}2$ |
 | **Bidirectional Control (C1 / C4)** | **`85.6%`** Lead &middot; **`85.9%`** Bass ($T{=}4$) | **`+12.5 pp`** over matched Serial Inner AR (`73.4%`) on bottom-up bass harmonization; **`+9.4 / +9.6 pp`** over Parallel Transformer in a single pass ($T{=}1$) |
-| **Text-to-MIDI (MidiCaps, 500)** | **`70.2%`** Exact Coverage &middot; **`78.4%`** F1 ($T{=}1$) | **`2.7×`** the exact ensemble coverage of 8-step Amadeus-S (`26.0%`) at **`131.9 notes/s`** (**`6.9×`** faster), with zero external MIDI pretraining |
+| **Text-to-MIDI (MidiCaps, 500)** | **`70.2%`** Exact Coverage &middot; **`78.4%`** F1 ($T{=}1$) | **`2.7×`** the exact ensemble coverage of 8-step Amadeus-S (`26.0%`) at **`131.9 notes/s`** (**`6.9×`** faster) |
 | **Long-Horizon Continuity (4,096 notes)** | **`0.894`** Q4 Consonance (~`8.7 min`) | Drops only **`−1.5 pp`** (Q1→Q4) vs. `−5.6 pp` (REMI) and `−8.7 pp` (Compound Word); lowest instrument drift (`0.068` bits) and pitch-class drift (`0.075` bits) |
 | **Blinded Listening Consensus** | **`#1` Generator (`4 / 4` Evaluators)** | Ranked #1 by **47 blinded human listeners** (`4.032` vs. `4.074` real reference) and all 3 native Audio-LLM families (**Gemini 4 Neon**, **GPT-6.3 Astra**, **Qwen2.5-Omni-7B**) |
 
@@ -89,9 +89,9 @@ ShiKuang factorizes a polyphonic score $S_{1:L}$ into **sparse musical onsets** 
 | Compound Word | AAAI'21 | 0.8728 / 7.53 | 0.8828 / 22.50 | 0.8254 / 40.81 | 0.8477 / **2.16** | 0.8572 | 18.25 | 46.7 |
 | MMT | ICASSP'23 | 0.8341 / 14.47 | 0.8433 / 151.6 | 0.7967 / 119.5 | 0.7663 / 5.33 | 0.8101 | 72.71 | 52.8 |
 | NMT | ISMIR'24 | 0.7717 / 22.71 | 0.7708 / 223.3 | **0.9344** / 23.52 | 0.9005 / 8.29 | 0.8444 | 69.45 | 26.3 |
-| Amadeus\* ($T{=}5$) | ACL'26 | 0.6903 / 817.8 | 0.7294 / 1491 | 0.8007 / 174.1 | 0.8181 / 6.62 | 0.7596 | 622.5 | 18.9 |
-| Amadeus\* ($T{=}3$) | ACL'26 | 0.7647 / 521.5 | 0.7882 / 1449 | 0.8084 / 179.3 | 0.8191 / 7.21 | 0.7951 | 539.3 | 26.6 |
-| Amadeus\* ($T{=}1$) | ACL'26 | 0.8095 / 285.0 | 0.7681 / 1043 | 0.8983 / 562.0 | 0.9071 / 20.16 | 0.8458 | 477.5 | 44.8 |
+| Amadeus ($T{=}5$) | ACL'26 | 0.6903 / 817.8 | 0.7294 / 1491 | 0.8007 / 174.1 | 0.8181 / 6.62 | 0.7596 | 622.5 | 18.9 |
+| Amadeus ($T{=}3$) | ACL'26 | 0.7647 / 521.5 | 0.7882 / 1449 | 0.8084 / 179.3 | 0.8191 / 7.21 | 0.7951 | 539.3 | 26.6 |
+| Amadeus ($T{=}1$) | ACL'26 | 0.8095 / 285.0 | 0.7681 / 1043 | 0.8983 / 562.0 | 0.9071 / 20.16 | 0.8458 | 477.5 | 44.8 |
 | **ShiKuang ($T{=}4$)** | **Ours** | **0.8970** / 7.26 | 0.8642 / 9.35 | 0.9280 / 9.26 | 0.9067 / 2.86 | **0.8990** | 7.18 | 46.9 |
 | **ShiKuang ($T{=}2$)** | **Ours** | 0.8666 / **3.81** | **0.8898** / 9.11 | 0.8945 / 11.00 | **0.9222** / 3.32 | 0.8933 | **6.81** | 63.3 |
 | **ShiKuang ($T{=}1$)** | **Ours** | 0.8929 / 6.26 | 0.8451 / **9.00** | 0.8959 / 10.92 | 0.9100 / 4.24 | 0.8860 | 7.61 | **89.5** |
@@ -142,7 +142,7 @@ We evaluated identical 22-second loudness-normalized excerpts with **47 complete
 | **ShiKuang ($T{=}1$)** | **4.032** | **3.875** | **3.750** | 3.875 |
 | **ShiKuang ($T{=}4$)** | 3.947 | 3.375 | **3.750** | **4.125** |
 | REMI | 3.840 | 3.250 | 3.500 | 4.000 |
-| Amadeus\* ($T{=}1$) | 3.160 | 1.250 | 2.625 | 3.750 |
+| Amadeus ($T{=}1$) | 3.160 | 1.250 | 2.625 | 3.750 |
 | ***B. Caption Choices (3-Way Blind Vote)*** | *188 votes* | *30 runs* | *30 runs* | *30 runs* |
 | **Text-ShiKuang ($T{=}1$)** | **95 (50.5%)** | 13 | 14 | **14** |
 | Amadeus-S ($T{=}8$) | 72 (38.3%) | **17** | **16** | **14** |

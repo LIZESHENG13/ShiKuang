@@ -742,7 +742,7 @@
         <span class="sec-ref">Paper &sect;3.1&ndash;3.2 &middot; Table 1 &amp; Fig. 3</span>
       </div>
       <p class="sec-lead">
-        Across four symbolic corpora spanning orchestral scores (SOD), multi-track bands (LakhClean), and piano arrangements (POP909, Pop1k7), ShiKuang reaches <strong>0.8990 mean overlap</strong> (FMD 7.18) at <em>T</em>=4 and <strong>0.8860</strong> at <em>T</em>=1 (89.5 notes/s, 4.9&times; faster than REMI). Below, audition representative generations across all four domains—including top-rated orchestral clips from our blinded listening study alongside one-step note-level diffusion (Amadeus*), which suffers severe register and ensemble collapse.
+        Across four symbolic corpora spanning orchestral scores (SOD), multi-track bands (LakhClean), and piano arrangements (POP909, Pop1k7), ShiKuang reaches <strong>0.8990 mean overlap</strong> (FMD 7.18) at <em>T</em>=4 and <strong>0.8860</strong> at <em>T</em>=1 (89.5 notes/s, 4.9&times; faster than REMI). Below, audition representative generations across all four domains—including top-rated orchestral clips from our blinded listening study alongside one-step note-level diffusion (Amadeus), which suffers severe register and ensemble collapse.
       </p>
 
       <div class="fig-frame" style="margin-bottom: 1.5rem; max-width: 680px;">
@@ -809,7 +809,7 @@
           <div class="track-card fail" data-src="assets/audio/s1_sod_ama1.mp3">
             <div class="track-top">
               <div>
-                <div class="track-name">Amadeus* (T=1)</div>
+                <div class="track-name">Amadeus (T=1)</div>
                 <div class="track-sub">OA 0.810 &middot; FMD 285.0 &middot; Blind 2.71 / Neon 1 (collapses)</div>
               </div>
               <span class="pill pill-red">Collapse</span>
@@ -855,7 +855,7 @@
           <div class="track-card fail" data-src="assets/audio/s1_lakh_ama1.mp3">
             <div class="track-top">
               <div>
-                <div class="track-name">Amadeus* (T=1)</div>
+                <div class="track-name">Amadeus (T=1)</div>
                 <div class="track-sub">OA 0.768 &middot; FMD 1,043 &middot; Severe instrument scatter</div>
               </div>
               <span class="pill pill-red">Collapse</span>
@@ -901,7 +901,7 @@
           <div class="track-card fail" data-src="assets/audio/s1_pop909_ama5.mp3">
             <div class="track-top">
               <div>
-                <div class="track-name">Amadeus* (T=5)</div>
+                <div class="track-name">Amadeus (T=5)</div>
                 <div class="track-sub">OA 0.801 &middot; FMD 174.1 &middot; Timing &amp; register drift</div>
               </div>
               <span class="pill pill-red">Degraded</span>
@@ -947,7 +947,7 @@
           <div class="track-card fail" data-src="assets/audio/s1_pop1k7_ama1.mp3">
             <div class="track-top">
               <div>
-                <div class="track-name">Amadeus* (T=1)</div>
+                <div class="track-name">Amadeus (T=1)</div>
                 <div class="track-sub">OA 0.907 &middot; FMD 20.16 &middot; 4.8&times; higher joint FMD</div>
               </div>
               <span class="pill pill-red">High FMD</span>
@@ -972,7 +972,7 @@
         <span class="sec-ref">Paper &sect;3.3 &middot; Table 2 &amp; Fig. 3b</span>
       </div>
       <p class="sec-lead">
-        Trained solely on MidiCaps without external MIDI pretraining, <strong>Text-ShiKuang (<em>T</em>=1)</strong> predicts a piece-level instrument roster and pitch-class profile before the first onset—raising exact ensemble coverage from <strong>26.0% to 70.2%</strong> and F1 from <strong>73.4% to 78.4%</strong> over pretrained 8-step Amadeus-S at <strong>6.9&times; faster single-stream speed</strong> (131.9 vs. 19.1 notes/s). Below are three held-out test captions where one-pass Text-ShiKuang won across <em>all four</em> independent evaluators (human listeners, Gemini 4 Neon, GPT-6.3 Astra, and Qwen2.5-Omni-7B), while one-step Amadeus-S collapses into unrequested instrument hallucinations (shown in red).
+        On paired MidiCaps prompts, <strong>Text-ShiKuang (<em>T</em>=1)</strong> predicts a piece-level instrument roster and pitch-class profile before the first onset—raising exact ensemble coverage from <strong>26.0% to 70.2%</strong> and F1 from <strong>73.4% to 78.4%</strong> over 8-step Amadeus-S at <strong>6.9&times; faster single-stream speed</strong> (131.9 vs. 19.1 notes/s). Below are three held-out test captions where one-pass Text-ShiKuang won across <em>all four</em> independent evaluators (human listeners, Gemini 4 Neon, GPT-6.3 Astra, and Qwen2.5-Omni-7B), while one-step Amadeus-S collapses into unrequested instrument hallucinations (shown in red).
       </p>
 
       <!-- Prompt I -->
@@ -1006,7 +1006,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus-S (T=8)</div>
-                <div class="track-sub">19.1 notes/s (6.9&times; slower) &middot; Pretrained 8-step baseline</div>
+                <div class="track-sub">19.1 notes/s (6.9&times; slower) &middot; 8-step baseline</div>
               </div>
               <span class="pill pill-muted">8-Step</span>
             </div>
@@ -1110,7 +1110,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus-S (T=8)</div>
-                <div class="track-sub">8-step pretrained baseline &middot; Sparser instrument coverage</div>
+                <div class="track-sub">8-step baseline &middot; Sparser instrument coverage</div>
               </div>
               <span class="pill pill-muted">8-Step</span>
             </div>
@@ -1529,7 +1529,7 @@
             <tr class="hl"><td><strong>ShiKuang (T=1)</strong></td><td class="best">4.032</td><td class="best">3.875</td><td class="best">3.750</td><td>3.875</td></tr>
             <tr class="hl"><td><strong>ShiKuang (T=4)</strong></td><td>3.947</td><td>3.375</td><td class="best">3.750</td><td class="best">4.125</td></tr>
             <tr><td>REMI</td><td>3.840</td><td>3.250</td><td>3.500</td><td>4.000</td></tr>
-            <tr><td>Amadeus* (T=1)</td><td>3.160</td><td>1.250</td><td>2.625</td><td>3.750</td></tr>
+            <tr><td>Amadeus (T=1)</td><td>3.160</td><td>1.250</td><td>2.625</td><td>3.750</td></tr>
 
             <tr class="group-row"><td colspan="5">Track B &mdash; Text-to-MIDI Caption Choice Votes (Totals: 188 Human / 30 Cyclic Runs per Model)</td></tr>
             <tr class="hl"><td><strong>Text-ShiKuang (T=1)</strong></td><td class="best">95 (50.5%)</td><td>13 (43.3%)</td><td>14 (46.7%)</td><td class="best">14 (46.7%)</td></tr>
