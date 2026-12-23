@@ -51,7 +51,7 @@ Most symbolic music generators serialize polyphonic scores into 1D note sequence
 
 | Dimension | Headline Result | Comparison |
 | :--- | :---: | :--- |
-| **Unconditional Speed & Fidelity** | **`89.5 notes/s`** ($T{=}1$) &middot; **`0.8990` Mean OA** ($T{=}4$) | **`4.9×`** faster than REMI (`18.2 n/s`) with higher 4-corpus OA (`0.8860` vs. `0.8825`) and lower FMD (`7.61` vs. `9.21`); lowest FMD **`6.81`** at $T{=}2$ |
+| **Unconditional Speed & Fidelity** | **`111.9 notes/s`** ($T{=}1$) &middot; **`0.8986` Mean OA** ($T{=}4$) | **`4.3×`** faster than REMI (`26.2 n/s`) with higher 4-corpus OA (`0.8952` vs. `0.8869`) and comparable FMD (`5.18` vs. `4.88`); leads 4-corpus OA at every budget ($T{=}4,2,1$) |
 | **Bidirectional Control (C1 / C4)** | **`85.6%`** Lead &middot; **`85.9%`** Bass ($T{=}4$) | **`+12.5 pp`** over matched Serial Inner AR (`73.4%`) on bottom-up bass harmonization; **`+9.4 / +9.6 pp`** over Parallel Transformer in a single pass ($T{=}1$) |
 | **Text-to-MIDI (MidiCaps, 500)** | **`70.2%`** Exact Coverage &middot; **`78.4%`** F1 ($T{=}1$) | **`2.7×`** the exact ensemble coverage of 8-step Amadeus-S (`26.0%`) at **`131.9 notes/s`** (**`6.9×`** faster) |
 | **Long-Horizon Continuity (4,096 notes)** | **`0.894`** Q4 Consonance (~`8.7 min`) | Drops only **`−1.5 pp`** (Q1→Q4) vs. `−5.6 pp` (REMI) and `−8.7 pp` (Compound Word); lowest instrument drift (`0.068` bits) and pitch-class drift (`0.075` bits) |
@@ -85,18 +85,18 @@ ShiKuang factorizes a polyphonic score $S_{1:L}$ into **sparse musical onsets** 
 | Model | Venue | SOD<br/>OA ↑ / FMD ↓ | LakhClean<br/>OA ↑ / FMD ↓ | POP909<br/>OA ↑ / FMD ↓ | Pop1k7<br/>OA ↑ / FMD ↓ | **4-Corpus Mean**<br/>**OA ↑** | **Mean**<br/>**FMD ↓** | **Speed**<br/>**(notes/s) ↑** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | *Real vs. real* | — | *0.9157 / —* | *0.9105 / 2.75* | *0.9559 / 2.66* | *0.9150 / 1.08* | *0.9243* | *—* | *—* |
-| REMI | ACM MM'20 | 0.8713 / 13.98 | 0.8754 / 15.64 | 0.9008 / **4.76** | 0.8827 / 2.48 | 0.8825 | 9.21 | 18.2 |
-| Compound Word | AAAI'21 | 0.8728 / 7.53 | 0.8828 / 22.50 | 0.8254 / 40.81 | 0.8477 / **2.16** | 0.8572 | 18.25 | 46.7 |
-| MMT | ICASSP'23 | 0.8341 / 14.47 | 0.8433 / 151.6 | 0.7967 / 119.5 | 0.7663 / 5.33 | 0.8101 | 72.71 | 52.8 |
-| NMT | ISMIR'24 | 0.7717 / 22.71 | 0.7708 / 223.3 | **0.9344** / 23.52 | 0.9005 / 8.29 | 0.8444 | 69.45 | 26.3 |
-| Amadeus ($T{=}5$) | ACL'26 | 0.6903 / 817.8 | 0.7294 / 1491 | 0.8007 / 174.1 | 0.8181 / 6.62 | 0.7596 | 622.5 | 18.9 |
-| Amadeus ($T{=}3$) | ACL'26 | 0.7647 / 521.5 | 0.7882 / 1449 | 0.8084 / 179.3 | 0.8191 / 7.21 | 0.7951 | 539.3 | 26.6 |
-| Amadeus ($T{=}1$) | ACL'26 | 0.8095 / 285.0 | 0.7681 / 1043 | 0.8983 / 562.0 | 0.9071 / 20.16 | 0.8458 | 477.5 | 44.8 |
-| **ShiKuang ($T{=}4$)** | **Ours** | **0.8970** / 7.26 | 0.8642 / 9.35 | 0.9280 / 9.26 | 0.9067 / 2.86 | **0.8990** | 7.18 | 46.9 |
-| **ShiKuang ($T{=}2$)** | **Ours** | 0.8666 / **3.81** | **0.8898** / 9.11 | 0.8945 / 11.00 | **0.9222** / 3.32 | 0.8933 | **6.81** | 63.3 |
-| **ShiKuang ($T{=}1$)** | **Ours** | 0.8929 / 6.26 | 0.8451 / **9.00** | 0.8959 / 10.92 | 0.9100 / 4.24 | 0.8860 | 7.61 | **89.5** |
+| REMI | ACM MM'20 | 0.8630 / 6.44 | **0.8860** / 8.65 | 0.8876 / **3.36** | 0.9108 / **1.06** | 0.8869 | **4.88** | 26.2 |
+| Compound Word | AAAI'21 | 0.8653 / 10.67 | 0.8693 / 8.10 | 0.8601 / 26.88 | 0.8357 / 1.88 | 0.8576 | 11.88 | 64.1 |
+| MMT | ICASSP'23 | 0.8261 / 13.75 | 0.8348 / 178.7 | 0.7950 / 28.00 | 0.7627 / 6.29 | 0.8046 | 56.68 | 69.0 |
+| NMT | ISMIR'24 | 0.8830 / 21.67 | 0.8828 / 37.66 | 0.9078 / 7.80 | 0.8503 / 8.12 | 0.8810 | 18.81 | 55.0 |
+| Amadeus ($T{=}5$) | ACL'26 | 0.8457 / 67.82 | 0.8497 / 48.01 | 0.8898 / 29.27 | 0.9002 / 2.56 | 0.8713 | 36.92 | 29.9 |
+| Amadeus ($T{=}3$) | ACL'26 | 0.8339 / 65.11 | 0.8244 / 54.51 | 0.8906 / 105.4 | 0.8365 / 4.40 | 0.8464 | 57.35 | 42.3 |
+| Amadeus ($T{=}1$) | ACL'26 | 0.8264 / 319.5 | 0.7987 / 113.3 | 0.8865 / 223.4 | 0.8206 / 8.22 | 0.8331 | 166.1 | 71.4 |
+| **ShiKuang ($T{=}4$)** | **Ours** | 0.8944 / **3.44** | 0.8677 / 9.57 | **0.9195** / 7.28 | **0.9127** / 1.97 | **0.8986** | 5.57 | 69.4 |
+| **ShiKuang ($T{=}2$)** | **Ours** | **0.9000** / 3.62 | 0.8658 / **6.14** | 0.9133 / 8.21 | 0.9064 / 2.88 | 0.8964 | 5.21 | 88.0 |
+| **ShiKuang ($T{=}1$)** | **Ours** | 0.8924 / 4.36 | 0.8615 / 6.33 | 0.9145 / 7.68 | 0.9123 / 2.36 | 0.8952 | 5.18 | **111.9** |
 
-<sub>*Single-stream throughput measured on NVIDIA A800 (BF16, batch size 1). Piano corpora (POP909, Pop1k7) average the four non-constant attributes (pitch class, absolute pitch, duration, onset polyphony), matching `shikuang/metrics.py`.*</sub>
+<sub>*All 24 models are trained with matched update budgets, effective batch size 32, and peak LR 3e-4, and evaluated over $N{=}256$ pieces ($4{\times}64$ seeds, 1,024 notes each) with idle-GPU BF16+TF32 $B{=}1$ timing. Piano corpora average the four non-constant attributes (omitting instrument), matching `shikuang/metrics.py`.*</sub>
 
 ### 2. Text-Conditioned Ensemble Generation on 500 Paired MidiCaps Prompts (Table 2)
 

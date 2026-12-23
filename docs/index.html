@@ -690,9 +690,9 @@
 
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-num">4.9&times;</div>
+        <div class="kpi-num">4.3&times;</div>
         <div class="kpi-label">Single-Stream Speedup</div>
-        <div class="kpi-sub">89.5 notes/s at T=1 vs. 18.2 for REMI across 4 corpora</div>
+        <div class="kpi-sub">111.9 notes/s at T=1 vs. 26.2 for REMI across 4 corpora</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-num">+12.5 pp</div>
@@ -742,7 +742,7 @@
         <span class="sec-ref">Paper &sect;3.1&ndash;3.2 &middot; Table 1 &amp; Fig. 3</span>
       </div>
       <p class="sec-lead">
-        Across four symbolic corpora spanning orchestral scores (SOD), multi-track bands (LakhClean), and piano arrangements (POP909, Pop1k7), ShiKuang reaches <strong>0.8990 mean overlap</strong> (FMD 7.18) at <em>T</em>=4 and <strong>0.8860</strong> at <em>T</em>=1 (89.5 notes/s, 4.9&times; faster than REMI). Below, audition representative generations across all four domains—including top-rated orchestral clips from our blinded listening study alongside one-step note-level diffusion (Amadeus), which suffers severe register and ensemble collapse.
+        Across four symbolic corpora spanning orchestral scores (SOD), multi-track bands (LakhClean), and piano arrangements (POP909, Pop1k7), ShiKuang reaches <strong>0.8986 four-seed mean overlap</strong> (FMD 5.57) at <em>T</em>=4 and <strong>0.8952</strong> (FMD 5.18) at <em>T</em>=1 (111.9 notes/s, 4.3&times; faster than REMI). Below, audition representative generations across all four domains—including top-rated orchestral clips from our blinded listening study alongside one-step note-level diffusion (Amadeus), which suffers severe register and ensemble scatter.
       </p>
 
       <div class="fig-frame" style="margin-bottom: 1.5rem; max-width: 680px;">
@@ -777,7 +777,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">ShiKuang (T=4)</div>
-                <div class="track-sub">OA 0.897 &middot; FMD 7.26 &middot; 89.3 notes/s &middot; Blind 4.00</div>
+                <div class="track-sub">OA 0.894 &middot; Best FMD 3.44 &middot; 88.0 notes/s &middot; Blind 4.00</div>
               </div>
               <span class="pill pill-ours">Ours &middot; T=4</span>
             </div>
@@ -788,7 +788,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">ShiKuang (T=1)</div>
-                <div class="track-sub">OA 0.893 &middot; FMD 6.26 &middot; 137.6 notes/s &middot; Blind 4.14 / Neon 5</div>
+                <div class="track-sub">OA 0.892 &middot; FMD 4.36 &middot; 136.1 notes/s &middot; Blind 4.14 / Neon 5</div>
               </div>
               <span class="pill pill-ours">Ours &middot; 1-Pass</span>
             </div>
@@ -799,7 +799,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">REMI (Baseline)</div>
-                <div class="track-sub">OA 0.871 &middot; FMD 13.98 &middot; 18.2 notes/s (7.6&times; slower)</div>
+                <div class="track-sub">OA 0.863 &middot; FMD 6.44 &middot; 27.3 notes/s (5.0&times; slower)</div>
               </div>
               <span class="pill pill-muted">ACM MM'20</span>
             </div>
@@ -810,7 +810,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus (T=1)</div>
-                <div class="track-sub">OA 0.810 &middot; FMD 285.0 &middot; Blind 2.71 / Neon 1 (collapses)</div>
+                <div class="track-sub">OA 0.826 &middot; FMD 319.5 &middot; Blind 2.71 / Neon 1 (collapses)</div>
               </div>
               <span class="pill pill-red">Collapse</span>
             </div>
@@ -836,9 +836,9 @@
             <div class="track-top">
               <div>
                 <div class="track-name">ShiKuang (T=2)</div>
-                <div class="track-sub">Best OA 0.890 &middot; FMD 9.11 &middot; 157.6 n/s at T=1</div>
+                <div class="track-sub">Best FMD 6.14 &middot; OA 0.866 &middot; 132.8 n/s at T=1</div>
               </div>
-              <span class="pill pill-ours">Ours &middot; #1 OA</span>
+              <span class="pill pill-ours">Ours &middot; #1 FMD</span>
             </div>
             <div class="player"></div>
           </div>
@@ -846,7 +846,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">REMI (Baseline)</div>
-                <div class="track-sub">OA 0.875 &middot; FMD 15.64 &middot; Flat note-wise AR</div>
+                <div class="track-sub">OA 0.886 &middot; FMD 8.65 &middot; 25.5 n/s (5.2&times; slower)</div>
               </div>
               <span class="pill pill-muted">Baseline</span>
             </div>
@@ -856,7 +856,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus (T=1)</div>
-                <div class="track-sub">OA 0.768 &middot; FMD 1,043 &middot; Severe instrument scatter</div>
+                <div class="track-sub">OA 0.799 &middot; FMD 113.3 &middot; Instrument scatter (13.2 insts)</div>
               </div>
               <span class="pill pill-red">Collapse</span>
             </div>
@@ -882,9 +882,9 @@
             <div class="track-top">
               <div>
                 <div class="track-name">ShiKuang (T=4)</div>
-                <div class="track-sub">OA 0.928 &middot; FMD 9.26 &middot; Expressive left/right phrasing</div>
+                <div class="track-sub">Best OA 0.920 &middot; FMD 7.28 &middot; Expressive left/right phrasing</div>
               </div>
-              <span class="pill pill-ours">Ours &middot; T=4</span>
+              <span class="pill pill-ours">Ours &middot; #1 OA</span>
             </div>
             <div class="player"></div>
           </div>
@@ -892,7 +892,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">REMI (Baseline)</div>
-                <div class="track-sub">OA 0.901 &middot; FMD 4.76 &middot; Sequential token decoding</div>
+                <div class="track-sub">OA 0.888 &middot; FMD 3.36 &middot; Sequential token decoding</div>
               </div>
               <span class="pill pill-muted">Baseline</span>
             </div>
@@ -902,7 +902,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus (T=5)</div>
-                <div class="track-sub">OA 0.801 &middot; FMD 174.1 &middot; Timing &amp; register drift</div>
+                <div class="track-sub">OA 0.890 &middot; FMD 29.27 &middot; Higher joint drift</div>
               </div>
               <span class="pill pill-red">Degraded</span>
             </div>
@@ -927,8 +927,8 @@
           <div class="track-card ours" data-src="assets/audio/s1_pop1k7_sk2.mp3">
             <div class="track-top">
               <div>
-                <div class="track-name">ShiKuang (T=2)</div>
-                <div class="track-sub">Best OA 0.922 &middot; FMD 3.32 &middot; Fluid accompaniment</div>
+                <div class="track-name">ShiKuang (T=4 / T=2)</div>
+                <div class="track-sub">Best OA 0.913 (T=4) &middot; FMD 1.97 &middot; Fluid accompaniment</div>
               </div>
               <span class="pill pill-ours">Ours &middot; #1 OA</span>
             </div>
@@ -938,7 +938,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">NMT (Baseline)</div>
-                <div class="track-sub">OA 0.901 &middot; FMD 8.29 &middot; Nested sub-token decoder</div>
+                <div class="track-sub">OA 0.850 &middot; FMD 8.12 &middot; Nested sub-token decoder</div>
               </div>
               <span class="pill pill-muted">ISMIR'24</span>
             </div>
@@ -948,7 +948,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus (T=1)</div>
-                <div class="track-sub">OA 0.907 &middot; FMD 20.16 &middot; 4.8&times; higher joint FMD</div>
+                <div class="track-sub">OA 0.821 &middot; FMD 8.22 &middot; 4.2&times; higher joint FMD</div>
               </div>
               <span class="pill pill-red">High FMD</span>
             </div>
