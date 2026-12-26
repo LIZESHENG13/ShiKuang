@@ -742,13 +742,13 @@
         <span class="sec-ref">Paper &sect;3.1&ndash;3.2 &middot; Table 1 &amp; Fig. 3</span>
       </div>
       <p class="sec-lead">
-        Across four symbolic corpora spanning orchestral scores (SOD), multi-track bands (LakhClean), and piano arrangements (POP909, Pop1k7), ShiKuang reaches <strong>0.8986 four-seed mean overlap</strong> (FMD 5.57) at <em>T</em>=4 and <strong>0.8952</strong> (FMD 5.18) at <em>T</em>=1 (111.9 notes/s, 4.3&times; faster than REMI). Below, audition representative generations across all four domains—including top-rated orchestral clips from our blinded listening study alongside one-step note-level diffusion (Amadeus), which suffers severe register and ensemble scatter.
+        Across four symbolic corpora spanning orchestral scores (SOD), multi-track bands (LakhClean), and piano arrangements (POP909, Pop1k7), ShiKuang sweeps all three top ranks in both 4-corpus mean overlap and joint FMD—reaching <strong>0.8968 four-seed mean overlap</strong> (FMD 4.66) at <em>T</em>=1 (111.9 notes/s, 4.3&times; faster than REMI and 3.7&times; faster than five-step Amadeus) and <strong>0.8946</strong> (best FMD <strong>4.56</strong>) at <em>T</em>=2. Below, audition representative generations across all four domains alongside sequential and note-level diffusion baselines.
       </p>
 
-      <div class="fig-frame" style="margin-bottom: 1.5rem; max-width: 680px;">
+      <div class="fig-frame" style="margin-bottom: 1.5rem;">
         <img src="assets/figs/fig3_frontier.png" alt="Figure 3: Quality-Efficiency Frontier" />
         <div class="fig-caption">
-          <strong>Figure 3 — Quality&ndash;Efficiency Frontier.</strong> Four-corpus mean overlap versus single-stream throughput (a) and MidiCaps instrument F1 versus speed (b).
+          <strong>Figure 3 — Quality&ndash;Efficiency Frontier.</strong> Four-corpus mean overlap versus single-stream throughput (a) and MidiCaps instrument F1 versus speed (b), including official Text2midi.
         </div>
       </div>
 
@@ -777,7 +777,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">ShiKuang (T=4)</div>
-                <div class="track-sub">OA 0.894 &middot; Best FMD 3.44 &middot; 88.0 notes/s &middot; Blind 4.00</div>
+                <div class="track-sub">OA 0.883 &middot; FMD 4.66 &middot; 88.0 notes/s &middot; Blind 4.00</div>
               </div>
               <span class="pill pill-ours">Ours &middot; T=4</span>
             </div>
@@ -788,9 +788,9 @@
             <div class="track-top">
               <div>
                 <div class="track-name">ShiKuang (T=1)</div>
-                <div class="track-sub">OA 0.892 &middot; FMD 4.36 &middot; 136.1 notes/s &middot; Blind 4.14 / Neon 5</div>
+                <div class="track-sub">Best OA 0.900 &middot; FMD 4.68 &middot; 136.1 notes/s &middot; Blind 4.14 / Neon 5</div>
               </div>
-              <span class="pill pill-ours">Ours &middot; 1-Pass</span>
+              <span class="pill pill-ours">Ours &middot; #1 OA</span>
             </div>
             <div class="player"></div>
           </div>
@@ -799,7 +799,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">REMI (Baseline)</div>
-                <div class="track-sub">OA 0.863 &middot; FMD 6.44 &middot; 27.3 notes/s (5.0&times; slower)</div>
+                <div class="track-sub">OA 0.862 &middot; FMD 10.60 &middot; 27.3 notes/s (5.0&times; slower)</div>
               </div>
               <span class="pill pill-muted">ACM MM'20</span>
             </div>
@@ -810,9 +810,9 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus (T=1)</div>
-                <div class="track-sub">OA 0.826 &middot; FMD 319.5 &middot; Blind 2.71 / Neon 1 (collapses)</div>
+                <div class="track-sub">OA 0.856 &middot; FMD 15.20 &middot; Blind 2.71 / Neon 1 (1-step degradation)</div>
               </div>
-              <span class="pill pill-red">Collapse</span>
+              <span class="pill pill-red">1-Step</span>
             </div>
             <div class="player"></div>
           </div>
@@ -836,7 +836,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">ShiKuang (T=2)</div>
-                <div class="track-sub">Best FMD 6.14 &middot; OA 0.866 &middot; 132.8 n/s at T=1</div>
+                <div class="track-sub">FMD 3.54 (3.30 at T=1) &middot; OA 0.875 &middot; 132.8 n/s at T=1</div>
               </div>
               <span class="pill pill-ours">Ours &middot; #1 FMD</span>
             </div>
@@ -846,7 +846,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">REMI (Baseline)</div>
-                <div class="track-sub">OA 0.886 &middot; FMD 8.65 &middot; 25.5 n/s (5.2&times; slower)</div>
+                <div class="track-sub">OA 0.879 &middot; FMD 7.88 &middot; 25.5 n/s (5.2&times; slower)</div>
               </div>
               <span class="pill pill-muted">Baseline</span>
             </div>
@@ -856,7 +856,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus (T=1)</div>
-                <div class="track-sub">OA 0.799 &middot; FMD 113.3 &middot; Instrument scatter (13.2 insts)</div>
+                <div class="track-sub">OA 0.779 &middot; FMD 238.4 &middot; Severe 1-step collapse</div>
               </div>
               <span class="pill pill-red">Collapse</span>
             </div>
@@ -882,7 +882,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">ShiKuang (T=4)</div>
-                <div class="track-sub">Best OA 0.920 &middot; FMD 7.28 &middot; Expressive left/right phrasing</div>
+                <div class="track-sub">OA 0.914 (0.917 at T=2) &middot; FMD 7.91 &middot; Expressive left/right phrasing</div>
               </div>
               <span class="pill pill-ours">Ours &middot; #1 OA</span>
             </div>
@@ -892,19 +892,19 @@
             <div class="track-top">
               <div>
                 <div class="track-name">REMI (Baseline)</div>
-                <div class="track-sub">OA 0.888 &middot; FMD 3.36 &middot; Sequential token decoding</div>
+                <div class="track-sub">OA 0.843 &middot; FMD 4.99 &middot; Sequential token decoding</div>
               </div>
               <span class="pill pill-muted">Baseline</span>
             </div>
             <div class="player"></div>
           </div>
-          <div class="track-card fail" data-src="assets/audio/s1_pop909_ama5.mp3">
+          <div class="track-card" data-src="assets/audio/s1_pop909_ama5.mp3">
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus (T=5)</div>
-                <div class="track-sub">OA 0.890 &middot; FMD 29.27 &middot; Higher joint drift</div>
+                <div class="track-sub">OA 0.880 &middot; FMD 6.35 &middot; 29.2 n/s (3.1&times; slower than T=1)</div>
               </div>
-              <span class="pill pill-red">Degraded</span>
+              <span class="pill pill-muted">5-Step</span>
             </div>
             <div class="player"></div>
           </div>
@@ -928,7 +928,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">ShiKuang (T=4 / T=2)</div>
-                <div class="track-sub">Best OA 0.913 (T=4) &middot; FMD 1.97 &middot; Fluid accompaniment</div>
+                <div class="track-sub">Best OA 0.914 (T=1) &middot; 0.900 (T=4) &middot; FMD 2.58 &middot; Fluid accompaniment</div>
               </div>
               <span class="pill pill-ours">Ours &middot; #1 OA</span>
             </div>
@@ -938,7 +938,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">NMT (Baseline)</div>
-                <div class="track-sub">OA 0.850 &middot; FMD 8.12 &middot; Nested sub-token decoder</div>
+                <div class="track-sub">OA 0.873 &middot; FMD 9.67 &middot; Nested sub-token decoder</div>
               </div>
               <span class="pill pill-muted">ISMIR'24</span>
             </div>
@@ -948,7 +948,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus (T=1)</div>
-                <div class="track-sub">OA 0.821 &middot; FMD 8.22 &middot; 4.2&times; higher joint FMD</div>
+                <div class="track-sub">OA 0.831 &middot; FMD 16.82 &middot; 6.5&times; higher joint FMD</div>
               </div>
               <span class="pill pill-red">High FMD</span>
             </div>
@@ -972,7 +972,7 @@
         <span class="sec-ref">Paper &sect;3.3 &middot; Table 2 &amp; Fig. 3b</span>
       </div>
       <p class="sec-lead">
-        On paired MidiCaps prompts, <strong>Text-ShiKuang (<em>T</em>=1)</strong> predicts a piece-level instrument roster and pitch-class profile before the first onset—raising exact ensemble coverage from <strong>26.0% to 70.2%</strong> and F1 from <strong>73.4% to 78.4%</strong> over 8-step Amadeus-S at <strong>6.9&times; faster single-stream speed</strong> (131.9 vs. 19.1 notes/s). Below are three held-out test captions where one-pass Text-ShiKuang won across <em>all four</em> independent evaluators (human listeners, Gemini 4 Neon, GPT-6.3 Astra, and Qwen2.5-Omni-7B), while one-step Amadeus-S collapses into unrequested instrument hallucinations (shown in red).
+        On paired MidiCaps prompts, <strong>Text-ShiKuang (<em>T</em>=1)</strong> predicts a piece-level instrument roster and pitch-class profile before the first onset—raising exact ensemble coverage from <strong>20.4% (Text2midi)</strong> and <strong>26.0% (8-step Amadeus-S)</strong> to <strong>70.2%</strong>, and instrument F1 from <strong>40.7% / 73.4%</strong> to <strong>78.4%</strong> at <strong>131.9 notes/s</strong> (<strong>6.9&times;</strong> faster than Amadeus-S, <strong>14.2&times;</strong> faster than Text2midi). Below are three held-out test captions where one-pass Text-ShiKuang won across <em>all four</em> independent evaluators (human listeners, Gemini 4 Neon, GPT-6.3 Astra, and Qwen2.5-Omni-7B), while one-step Amadeus-S collapses into unrequested instrument hallucinations (shown in red).
       </p>
 
       <!-- Prompt I -->
@@ -1318,7 +1318,7 @@
           <span class="sec-num">Section 04 &middot; Zero-Shot Harmonic &amp; Orchestration Control</span>
           <h2 class="sec-title">Chord Progressions (C2) &amp; Ensemble Specification (C3)</h2>
         </div>
-        <span class="sec-ref">Paper &sect;4.3&ndash;4.4 &middot; Fig. 6 &amp; Table 18</span>
+        <span class="sec-ref">Paper &sect;4.3&ndash;4.4 &middot; Fig. 6 &amp; Table 19</span>
       </div>
       <p class="sec-lead">
         Without any task-specific fine-tuning, the exact same unconditional ShiKuang checkpoint accepts arbitrary time-varying chord progressions in its harmonic header (placing <strong>73.4%</strong> of notes inside the target triad and <strong>95.5%</strong> inside its scale on SOD) and arbitrary instrument palettes via vocabulary masking (<strong>100% adherence</strong> with idiomatic voice registers). Inspect Figure 6 below and audition the exact paired baseline-versus-ShiKuang excerpts from Panels (c) and (d).
@@ -1506,7 +1506,7 @@
           <span class="sec-num">Section 06 &middot; Perceptual Verification</span>
           <h2 class="sec-title">Blinded Human Study &amp; Three-Family Audio-LLM Judges</h2>
         </div>
-        <span class="sec-ref">Paper &sect;5 &middot; Table 4 &amp; Appendices J&ndash;K</span>
+        <span class="sec-ref">Paper &sect;5 &middot; Table 4 &amp; Appendices K&ndash;L</span>
       </div>
       <p class="sec-lead">
         We corroborate objective metrics with a blinded listening study (47 complete submissions) and three independent native-audio multimodal model families evaluated on the exact same loudness-normalized MP3 pool using cyclic three-way slot rotations (Track B) and bidirectional order swaps (Track C): <strong>Gemini 4 Neon</strong>, <strong>GPT-6.3 Astra</strong>, and open-weight <strong>Qwen2.5-Omni-7B</strong>. All four evaluators independently rank a ShiKuang variant first among generators and confirm strong advantages over one-step Amadeus-S and serial inner decoding.
