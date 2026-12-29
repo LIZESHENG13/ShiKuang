@@ -7,6 +7,9 @@
   <a href="https://lizesheng13.github.io/ShiKuang/">
     <img src="https://img.shields.io/badge/Interactive_Audio_Showcase-Live_Demo-176352?style=for-the-badge" alt="Interactive Audio Showcase" />
   </a>
+  <a href="https://huggingface.co/LiZesheng/ShiKuang">
+    <img src="https://img.shields.io/badge/%F0%9F%A4%97_Hugging_Face-Pretrained_Weights-FFD21E?style=for-the-badge&logoColor=black" alt="Hugging Face Pretrained Weights" />
+  </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-2C3E50?style=for-the-badge" alt="MIT License" />
   </a>
@@ -16,12 +19,12 @@
 
 <p>
   <a href="#highlights">Highlights</a> &nbsp;&middot;&nbsp;
+  <a href="#pretrained-checkpoints">Weights</a> &nbsp;&middot;&nbsp;
   <a href="#architecture">Architecture</a> &nbsp;&middot;&nbsp;
   <a href="#main-results">Results</a> &nbsp;&middot;&nbsp;
   <a href="#zero-shot-control--long-form-continuity">Control &amp; Long-Form</a> &nbsp;&middot;&nbsp;
   <a href="#listening-evaluation">Listening Study</a> &nbsp;&middot;&nbsp;
-  <a href="#quickstart">Quickstart</a> &nbsp;&middot;&nbsp;
-  <a href="#audio-llm-as-a-judge">Audio Judge</a>
+  <a href="#quickstart">Quickstart</a>
 </p>
 
 <blockquote>
@@ -53,11 +56,34 @@ Most symbolic music generators serialize polyphonic scores into 1D note sequence
 | :--- | :---: | :--- |
 | **Unconditional Speed & Fidelity** | **`111.9 notes/s`** ($T{=}1$) &middot; **`0.8968` Mean OA** ($T{=}1$) &middot; **`4.56` FMD** ($T{=}2$) | **`4.3×`** faster than REMI (`26.2 n/s`) and **`3.7×`** faster than Amadeus (`29.9 n/s`); sweeps all top 3 ranks in both 4-corpus mean OA (`0.8941–0.8968` vs. `0.8743` Amadeus, `0.8718` NMT, `0.8664` REMI) and mean FMD (`4.56–4.86` vs. `6.40` REMI, `7.08` NMT, `14.02` Amadeus) |
 | **Bidirectional Control (C1 / C4)** | **`85.6%`** Lead &middot; **`85.9%`** Bass ($T{=}4$) | **`+12.5 pp`** over matched Serial Inner AR (`73.4%`) on bottom-up bass harmonization; **`+9.4 / +9.6 pp`** over Parallel Transformer in a single pass ($T{=}1$) |
-| **Text-to-MIDI (MidiCaps, 500)** | **`70.2%`** Exact Coverage &middot; **`78.4%`** F1 ($T{=}1$) | **`2.7×`** the exact ensemble coverage of 8-step Amadeus-S (`26.0%`) and **`3.4×`** Text2midi (`20.4%`) at **`131.9 notes/s`** (**`6.9×`** faster than Amadeus-S, **`14.2×`** faster than Text2midi) |
-| **Long-Horizon Continuity (4,096 notes)** | **`0.894`** Q4 Consonance (~`8.7 min`) | Drops only **`−1.5 pp`** (Q1→Q4) vs. `−5.6 pp` (REMI) and `−8.7 pp` (Compound Word); lowest instrument drift (`0.068` bits) and pitch-class drift (`0.075` bits) |
-| **Blinded Listening Consensus** | **`#1` Generator (`4 / 4` Evaluators)** | Ranked #1 by **47 blinded human listeners** (`4.032` vs. `4.074` real reference) and all 3 native Audio-LLM families (**Gemini 4 Neon**, **GPT-6.3 Astra**, **Qwen2.5-Omni-7B**) |
+| **Text-to-MIDI (MidiCaps, 40k)** | **`68.0%`** Exact Coverage &middot; **`82.3%`** F1 ($T{=}1$) | **`2.7×`** the exact ensemble coverage of 8-step Amadeus-S (`25.5%`) and **`3.6×`** Text2midi (`19.0%`) at **`132.8 notes/s`** (**`6.9×`** faster than Amadeus-S, **`14.3×`** faster than Text2midi); **`99.0%`** meter & **`86.0%`** tempo accuracy |
+| **Long-Horizon Continuity (4,096 notes)** | **`+1.5 pp`** Q1→Q4 Consonance (~`10.6 min`) | Consonance *rises* **`+1.5 pp`** (`T=4`) and **`+0.6 pp`** (`T=1`) over ~10.6 min on SOD, vs. **`−6.1 pp`** (REMI) and **`−7.6 pp`** (Compound Word) |
+| **Blinded Listening & Audio-LLM Judges** | **`4.032` Human MOS** &middot; **`#1` 5-Way Sweep** | Ranked #1 by **47 blinded human listeners** (`4.032` vs. `4.074` reference, `p=0.030` vs. REMI) and across **372 blind native-audio trials** (Gemini Neon, GPT-6.3 Astra, Qwen2.5-Omni-7B), where 40k `Text-ShiKuang (T=4)` sweeps #1 in Alignment & Quality across all 3 families |
 
-> **Audition all paired generations in paper order on the [Interactive Audio Showcase](https://lizesheng13.github.io/ShiKuang/)** (44.1 kHz, −16 LUFS deterministic SoundFont synthesis).
+> **Audition all upgraded generations in paper order on the [Interactive Audio Showcase](https://lizesheng13.github.io/ShiKuang/)** (44.1 kHz, −16 LUFS deterministic SoundFont synthesis).
+
+---
+
+## Pretrained Checkpoints
+
+All five final validation-selected checkpoints (`best.pt`) and dataset vocabularies are publicly hosted on Hugging Face Hub at **[`LiZesheng/ShiKuang`](https://huggingface.co/LiZesheng/ShiKuang)**:
+
+| Checkpoint | Domain | Params | Budget | Hugging Face Path |
+| :--- | :--- | :---: | :---: | :--- |
+| **ShiKuang-SOD** | Orchestral (SOD) | 127.7M | 12k steps | [`shikuang-sod-127m/best.pt`](https://huggingface.co/LiZesheng/ShiKuang/tree/main/shikuang-sod-127m) |
+| **ShiKuang-LakhClean** | Multi-Track Band | 127.7M | 16k steps | [`shikuang-lakhclean-127m/best.pt`](https://huggingface.co/LiZesheng/ShiKuang/tree/main/shikuang-lakhclean-127m) |
+| **ShiKuang-POP909** | Pop Piano | 127.7M | 6k steps | [`shikuang-pop909-127m/best.pt`](https://huggingface.co/LiZesheng/ShiKuang/tree/main/shikuang-pop909-127m) |
+| **ShiKuang-Pop1k7** | Expressive Piano | 127.7M | 7.5k steps | [`shikuang-pop1k7-127m/best.pt`](https://huggingface.co/LiZesheng/ShiKuang/tree/main/shikuang-pop1k7-127m) |
+| **Text-ShiKuang-MidiCaps** | Text-to-MIDI (Flan-T5) | 164.0M | 40k steps | [`text-shikuang-midicaps-164m/best.pt`](https://huggingface.co/LiZesheng/ShiKuang/tree/main/text-shikuang-midicaps-164m) |
+
+```python
+from huggingface_hub import hf_hub_download
+
+ckpt_path = hf_hub_download(
+    repo_id="LiZesheng/ShiKuang",
+    filename="text-shikuang-midicaps-164m/best.pt",
+)
+```
 
 ---
 
@@ -77,7 +103,7 @@ ShiKuang factorizes a polyphonic score $S_{1:L}$ into **sparse musical onsets** 
 
 <div align="center">
   <img src="docs/assets/figs/fig3_frontier.png" alt="Figure 3: Quality-Efficiency Frontier" width="96%" />
-  <br /><sub><b>Figure 3.</b> Four-corpus mean overlapping area (OA) vs. single-stream speed (a), and MidiCaps instrument F1 vs. speed (b).</sub>
+  <br /><sub><b>Figure 3.</b> Four-corpus mean overlapping area (OA) vs. single-stream speed (a), and MidiCaps instrument F1 vs. speed on 200 shared prompts (b).</sub>
 </div>
 
 <br />
@@ -97,14 +123,15 @@ ShiKuang factorizes a polyphonic score $S_{1:L}$ into **sparse musical onsets** 
 
 <sub>*All 24 models are trained with matched update budgets per corpus (12k SOD, 16k LakhClean, 6k POP909, 7.5k Pop1k7; effective batch size 32), selected at their validation minimum (`best.pt`), and evaluated over $N{=}256$ pieces ($4{\times}64$ seeds, 1,024 notes each) with idle-GPU BF16+TF32 $B{=}1$ timing. Piano corpora average the four non-constant attributes (omitting instrument), matching `shikuang/metrics.py`.*</sub>
 
-### 2. Text-Conditioned Ensemble Generation on 500 Paired MidiCaps Prompts (Table 2)
+### 2. Text-Conditioned Ensemble Generation on 200 Paired MidiCaps Prompts (Table 2, 40k Converged)
 
 | Model | Time Sig. (CTS) ↑ | Tempo ±10 BPM (TBT) ↑ | Key (CK) ↑ | Exact Ensemble Cov. ↑ | Precision ↑ | Instrument F1 ↑ | Speed (notes/s) ↑ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Text2midi (AAAI'25) | 84.2% | 35.5% | 32.9% | 20.4% | 33.0% | 40.7% | 9.3 |
-| Amadeus-S ($T{=}8$) | 95.4% | 73.0% | 61.4% | 26.0% | **82.2%** | 73.4% | 19.1 |
-| **Text-ShiKuang ($T{=}4$)** | **97.4%** | **79.6%** | 64.6% | 60.4% | 77.6% | 78.1% | 66.7 |
-| **Text-ShiKuang ($T{=}1$)** | **97.4%** | **79.6%** | **67.4%** | **70.2%** | 75.8% | **78.4%** | **131.9** |
+| Text2midi (AAAI'25) | 81.0% | 32.0% | 29.5% | 19.0% | 35.0% | 43.1% | 9.3 |
+| Amadeus-S ($T{=}8$) | 97.0% | 68.0% | 67.0% | 25.5% | 75.9% | 72.3% | 19.1 |
+| **Text-ShiKuang ($T{=}4$)** | **99.0%** | **86.0%** | 73.5% | 65.5% | 79.7% | 81.6% | 66.1 |
+| **Text-ShiKuang ($T{=}2$)** | **99.0%** | **86.0%** | **75.0%** | 64.5% | 78.7% | 80.8% | 95.8 |
+| **Text-ShiKuang ($T{=}1$)** | **99.0%** | **86.0%** | 72.5% | **68.0%** | **79.9%** | **82.3%** | **132.8** |
 
 ---
 
@@ -126,31 +153,36 @@ Matching the exact 127M outer backbone, harmonic plan, $\mathrm{M}^3$ memory, an
 
 <div align="center">
   <img src="docs/assets/figs/fig7_longform.png" alt="Figure 7: Long-form continuity over 4,096 notes" width="96%" />
-  <br /><sub><b>Figure 7.</b> Extrapolation to 4,096 notes (~8.7 min on SOD, ~3× the 512-slice training window): quartile consonance retention, first-to-last distribution drift, and matched 5-minute Chroma self-similarity matrices.</sub>
+  <br /><sub><b>Figure 7.</b> Extrapolation to 4,096 notes (averaging 10.6 min for 4-pass ShiKuang on SOD): quartile consonance retention (+1.5 pp for T=4 vs. −6.1 pp REMI and −7.6 pp Compound Word), Q1→Q4 drift, and matched 5-minute Chroma self-similarity matrices.</sub>
 </div>
 
 ---
 
 ## Listening Evaluation
 
-We evaluated identical 22-second loudness-normalized excerpts with **47 complete blinded human submissions** alongside **three independent native-audio multimodal model families** using cyclic slot rotations (Track B) and bidirectional order swaps (Track C):
+We report **47 complete blinded human submissions** alongside a full **124-trial × 3-family (372 total)** blinded evaluation across **Gemini Neon**, **GPT-6.3 Astra**, and open-weight **Qwen2.5-Omni-7B** using cyclic 5-way slot rotations (Track B, 40k `Text-ShiKuang` + `Text2midi` + `Amadeus-S`) and bidirectional order swaps (Track C):
 
-| Track & System (Steps) | Human Listeners (N=47) | Gemini 4 Neon | GPT-6.3 Astra | Qwen2.5-Omni-7B |
+| Track & System (Passes) | Human Listeners (N=47) | Gemini Neon (124) | GPT-6.3 Astra (124) | Qwen2.5-Omni-7B (124) |
 | :--- | :---: | :---: | :---: | :---: |
 | ***A. Overall Quality on SOD (1–5 MOS)*** | *94 ratings/sys* | *8/sys* | *8/sys* | *8/sys* |
-| Reference Music (Real GT) | 4.074 | 3.625 | 3.875 | 4.250 |
-| **ShiKuang ($T{=}1$)** | **4.032** | **3.875** | **3.750** | 3.875 |
-| **ShiKuang ($T{=}4$)** | 3.947 | 3.375 | **3.750** | **4.125** |
-| REMI | 3.840 | 3.250 | 3.500 | 4.000 |
-| Amadeus ($T{=}1$) | 3.160 | 1.250 | 2.625 | 3.750 |
-| ***B. Caption Choices (3-Way Blind Vote)*** | *188 votes* | *30 runs* | *30 runs* | *30 runs* |
-| **Text-ShiKuang ($T{=}1$)** | **95 (50.5%)** | 13 | 14 | **14** |
-| Amadeus-S ($T{=}8$) | 72 (38.3%) | **17** | **16** | **14** |
-| Amadeus-S ($T{=}1$) | 21 (11.2%) | 0 | 0 | 2 |
+| Reference Music (Real GT) | 4.074 | 3.88 | 3.38 | 4.12 |
+| **ShiKuang ($T{=}1$)** | **4.032** | 3.38 | **3.25** | **4.25** |
+| **ShiKuang ($T{=}4$)** | 3.947 | 3.38 | 3.00 | 3.88 |
+| REMI | 3.840 | 3.12 | **3.25** | **4.25** |
+| Amadeus ($T{=}5$) | — | **3.50** | 3.12 | 4.12 |
+| Amadeus ($T{=}1$) | — | 2.25 | 2.62 | 3.88 |
+| ***B. Caption Choices (3-Way Human / 5-Way AI)*** | *188 votes* | *60 runs* | *60 runs* | *60 runs* |
+| **Text-ShiKuang ($T{=}4$, 40k)** | — | **26** | **33** | 15 |
+| **Text-ShiKuang ($T{=}1$)** | **95** | 14 | 9 | 17 |
+| Amadeus-S ($T{=}8$) | 72 | 18 | 18 | **20** |
+| Amadeus-S ($T{=}1$) | 21 | 0 | 0 | 6 |
+| Text2midi | — | 2 | 0 | 2 |
 | ***C. Bottom-Up Bass Harmonization (A/B)*** | *188 votes* | *8 pairs* | *8 pairs* | *8 pairs* |
-| **ShiKuang ($T{=}4$)** | **81 (59.1% dec.)** | **5** | **4** | **1** |
-| Serial Inner AR | 56 | 2 | 1 | 0 |
-| Listener Tie / Model Order Reversal | 51 ties | 1 rev. | 3 rev. | 7 rev. |
+| **ShiKuang ($T{=}4$)** | **81 (59.1% dec.)** | **4** | **4** | 1 |
+| Serial Inner AR | 56 | 3 | 3 | **2** |
+| Listener Tie / Order Reversal | 51 ties | 1 rev. | 1 rev. | 5 rev. |
+
+<sub>*In Track B (5-way AI evaluation on 40k `Text-ShiKuang`), `Text-ShiKuang (T=4)` attains the #1 mean Alignment and Quality across all three judge families (3-judge mean `3.61 / 3.47`, solo `74/180` wins, combined `T=1+T=4` `114/180 = 63.3%` vs. `56/180 = 31.1%` for 8-step Amadeus-S).*</sub>
 
 ---
 
@@ -201,7 +233,7 @@ python scripts/train_unconditional.py \
 torchrun --nproc_per_node=2 scripts/train_text2midi.py \
     --data_dir ./dataset/slices2d_MidiCaps \
     --out_dir ./outputs/midicaps_text_shikuang \
-    --max_steps 10000 --batch_size 8 --grad_accum 2 --cfg_drop_prob 0.1
+    --max_steps 40000 --batch_size 8 --grad_accum 2 --cfg_drop_prob 0.1
 ```
 
 ### 4. Controlled 5-Way Inner Decoder Comparison (Section 4.1)
@@ -214,7 +246,7 @@ python scripts/eval_paradigm_matrix.py
 
 ## Audio-LLM-as-a-Judge
 
-The `audio_judge/` harness implements unified zero-leak prompts (`audio_judge/UNIFIED_PROMPTS.md`), cyclic 3-way permutation testing (Track B), and swapped-order consistency auditing (Track C) across open-weight and API backends:
+The `audio_judge/` harness implements unified zero-leak prompts (`audio_judge/UNIFIED_PROMPTS.md`), cyclic permutation testing (Track B), and swapped-order consistency auditing (Track C) across open-weight and API backends:
 
 ```bash
 # Open-weight local native audio judge (Qwen2.5-Omni-7B)
@@ -222,10 +254,10 @@ python audio_judge/run_judge.py \
     --backend qwen25_omni --model Qwen/Qwen2.5-Omni-7B \
     --judge-id qwen25_omni_7b --judge-name "Qwen2.5-Omni-7B" --temperature 0.0
 
-# Native audio judge via OpenAI Responses API
+# Native audio judge via OpenAI Chat Completions audio input
 OPENAI_API_KEY=... python audio_judge/run_judge.py \
-    --backend openai_responses_audio --model gpt-6.3-astra \
-    --judge-id gpt63_astra --judge-name "GPT-6.3-Astra" --reasoning-effort low --workers 4
+    --backend openai_audio --model gpt-6.3-astra \
+    --judge-id gpt63_astra --judge-name "GPT-6.3-Astra" --workers 4
 
 # Unblind and compute agreement & order-bias diagnostics
 python audio_judge/analyze_judges.py
@@ -241,7 +273,7 @@ ShiKuang/
 ├── shikuang/
 │   ├── __init__.py             # Public API (ShiKuangModel, TextShiKuangModel, slice codec)
 │   ├── constants.py            # General MIDI program-to-instrument mappings
-│   ├── representation.py       # Sparse-onset 2D slice encoding/decoding & chord extraction
+│   ├── representation.py       # Sparse-onset 2D slice codec & chord extraction
 │   ├── midicaps_data.py        # MidiCaps 2D slice & song-plan packing
 │   ├── model.py                # ShiKuang 2D architecture, M^3 memory, 5 inner decoders & C1–C4 controls
 │   ├── text_model.py           # Text-ShiKuang with TextSongPlanHead & Classifier-Free Guidance
@@ -283,9 +315,9 @@ python -m http.server -d docs 8080
 If you find ShiKuang useful in your research, please consider citing:
 
 ```bibtex
-@inproceedings{shikuang2026,
+@inproceedings{li2026shikuang,
   title     = {ShiKuang: Autoregressive in Time, Parallel in Polyphony},
-  author    = {Anonymous Authors},
+  author    = {Li, Zesheng and Pan, Chengchang and Qi, Honggang},
   booktitle = {Proceedings of the International Conference on Machine Learning (ICML)},
   year      = {2026}
 }

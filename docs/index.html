@@ -332,6 +332,37 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 0.85rem;
   }
+  .audio-grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.72rem;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.6rem;
+  }
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.48rem 0.96rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule-strong);
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(22, 27, 34, 0.04);
+    transition: all 0.15s ease;
+  }
+  .hero-btn:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-1px); }
+  .hero-btn.primary { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+  .hero-btn.primary:hover { background: #125042; color: #FFFFFF; }
+  .hero-btn.hf { background: #FFF8DB; border-color: #E5C76B; color: #6E4E00; }
+  .hero-btn.hf:hover { background: #FFF1BD; border-color: #C9A233; color: #4A3400; }
 
   /* Individual Audio Track Card */
   .track-card {
@@ -652,9 +683,12 @@
     vertical-align: -1px;
   }
 
+  @media (max-width: 1050px) {
+    .audio-grid-5 { grid-template-columns: repeat(2, 1fr); }
+  }
   @media (max-width: 900px) {
     .kpi-grid, .audio-grid-4 { grid-template-columns: repeat(2, 1fr); }
-    .fig-row-2, .audio-grid-3, .audio-grid-2 { grid-template-columns: 1fr; }
+    .fig-row-2, .audio-grid-3, .audio-grid-2, .audio-grid-5 { grid-template-columns: 1fr; }
     .nav-links { display: none; }
   }
 </style>
@@ -678,12 +712,18 @@
 
 <header class="hero" id="top">
   <div class="container">
-    <div class="eyebrow">ICML 2026 &middot; Anonymous Supplementary Audio &amp; Code Showcase</div>
+    <div class="eyebrow">ShiKuang &middot; Interactive Audio &amp; Model Showcase</div>
     <h1 class="paper-title">
       ShiKuang
       <span class="sub">Autoregressive in Time, Parallel in Polyphony</span>
     </h1>
-    <div class="authors-line">Anonymous Authors &nbsp;&middot;&nbsp; Double-Blind Review Artifact &nbsp;&middot;&nbsp; All audio rendered at 44.1 kHz, &minus;16 LUFS</div>
+    <div class="authors-line">Zesheng Li, Chengchang Pan, Honggang Qi &nbsp;&middot;&nbsp; University of Chinese Academy of Sciences &nbsp;&middot;&nbsp; All audio rendered at 44.1 kHz, &minus;16 LUFS</div>
+    <div class="hero-actions">
+      <a class="hero-btn primary" href="https://github.com/LIZESHENG13/ShiKuang" target="_blank" rel="noopener">GitHub Code</a>
+      <a class="hero-btn hf" href="https://huggingface.co/LiZesheng/ShiKuang" target="_blank" rel="noopener">&#129303; Pretrained Weights (Hugging Face)</a>
+      <a class="hero-btn" href="#sec-text">40k Text-to-MIDI Showcase</a>
+      <a class="hero-btn" href="#sec-listening">Human &amp; Audio-LLM Study</a>
+    </div>
     <p class="epigraph">
       <em>Let musical time determine the order of generation.</em> Rather than serializing simultaneous notes into a fixed top-down or bottom-up chain, <strong>ShiKuang</strong> plans each onset autoregressively and denoises all concurrent voices in parallel—decoupling sequence length from polyphonic density while enabling any supplied voice, chord progression, or ensemble palette to guide generation zero-shot.
     </p>
@@ -700,14 +740,14 @@
         <div class="kpi-sub">85.9% vs. 73.4% consonance over Serial Inner AR</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-num">70.2%</div>
-        <div class="kpi-label">Exact Ensemble Coverage</div>
-        <div class="kpi-sub">vs. 26.0% for 8-step Amadeus-S on 500 MidiCaps prompts</div>
+        <div class="kpi-num">68.0% / 82.3%</div>
+        <div class="kpi-label">Exact Coverage &amp; F1 (40k)</div>
+        <div class="kpi-sub">vs. 25.5% / 72.3% for 8-step Amadeus-S on MidiCaps at 132.8 n/s</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-num">4 / 4</div>
-        <div class="kpi-label">Human &amp; Audio-LLM Consensus</div>
-        <div class="kpi-sub">Ranked #1 generator by humans + 3 native audio model families</div>
+        <div class="kpi-num">+1.5 pp</div>
+        <div class="kpi-label">10.6-Min Consonance Retention</div>
+        <div class="kpi-sub">4,096 notes (T=4) vs. &minus;6.1 pp REMI &amp; &minus;7.6 pp Compound Word</div>
       </div>
     </div>
 
@@ -761,25 +801,14 @@
 
       <!-- Tab 1: SOD -->
       <div class="tab-pane active" id="tab-sod">
-        <div class="audio-grid">
+        <div class="audio-grid-3">
           <div class="track-card" data-src="assets/audio/s1_sod_gt.mp3">
             <div class="track-top">
               <div>
                 <div class="track-name">Reference Music (Real GT)</div>
-                <div class="track-sub">Held-out SOD validation score &middot; Blind MOS 4.18</div>
+                <div class="track-sub">Held-out SOD score &middot; Neon 5 / Astra 4 / Qwen 5</div>
               </div>
               <span class="pill pill-blue">Reference</span>
-            </div>
-            <div class="player"></div>
-          </div>
-
-          <div class="track-card ours" data-src="assets/audio/s1_sod_sk4.mp3">
-            <div class="track-top">
-              <div>
-                <div class="track-name">ShiKuang (T=4)</div>
-                <div class="track-sub">OA 0.883 &middot; FMD 4.66 &middot; 88.0 notes/s &middot; Blind 4.00</div>
-              </div>
-              <span class="pill pill-ours">Ours &middot; T=4</span>
             </div>
             <div class="player"></div>
           </div>
@@ -788,9 +817,20 @@
             <div class="track-top">
               <div>
                 <div class="track-name">ShiKuang (T=1)</div>
-                <div class="track-sub">Best OA 0.900 &middot; FMD 4.68 &middot; 136.1 notes/s &middot; Blind 4.14 / Neon 5</div>
+                <div class="track-sub">Best OA 0.900 &middot; 136.1 n/s &middot; Neon 5 / Astra 4 / Qwen 5</div>
               </div>
               <span class="pill pill-ours">Ours &middot; #1 OA</span>
+            </div>
+            <div class="player"></div>
+          </div>
+
+          <div class="track-card ours" data-src="assets/audio/s1_sod_sk4.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">ShiKuang (T=4)</div>
+                <div class="track-sub">Cons. 0.924 &middot; FMD 4.66 &middot; Neon 4 / Astra 4 / Qwen 5</div>
+              </div>
+              <span class="pill pill-ours">Ours &middot; T=4</span>
             </div>
             <div class="player"></div>
           </div>
@@ -799,9 +839,20 @@
             <div class="track-top">
               <div>
                 <div class="track-name">REMI (Baseline)</div>
-                <div class="track-sub">OA 0.862 &middot; FMD 10.60 &middot; 27.3 notes/s (5.0&times; slower)</div>
+                <div class="track-sub">OA 0.862 &middot; FMD 10.60 &middot; 27.3 n/s (5.0&times; slower) &middot; Neon 4</div>
               </div>
               <span class="pill pill-muted">ACM MM'20</span>
+            </div>
+            <div class="player"></div>
+          </div>
+
+          <div class="track-card" data-src="assets/audio/s1_sod_ama5.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Amadeus (T=5)</div>
+                <div class="track-sub">OA 0.879 &middot; FMD 14.82 &middot; 31.1 n/s &middot; Neon 4 / Astra 3</div>
+              </div>
+              <span class="pill pill-muted">ACL'26 &middot; 5-Step</span>
             </div>
             <div class="player"></div>
           </div>
@@ -810,7 +861,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus (T=1)</div>
-                <div class="track-sub">OA 0.856 &middot; FMD 15.20 &middot; Blind 2.71 / Neon 1 (1-step degradation)</div>
+                <div class="track-sub">OA 0.856 &middot; FMD 15.20 &middot; 1-step budget drop &middot; Neon 3</div>
               </div>
               <span class="pill pill-red">1-Step</span>
             </div>
@@ -852,13 +903,23 @@
             </div>
             <div class="player"></div>
           </div>
+          <div class="track-card" data-src="assets/audio/s1_lakh_ama5.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Amadeus (T=5)</div>
+                <div class="track-sub">OA 0.858 &middot; FMD 31.72 &middot; 5-step multi-track baseline</div>
+              </div>
+              <span class="pill pill-muted">5-Step</span>
+            </div>
+            <div class="player"></div>
+          </div>
           <div class="track-card fail" data-src="assets/audio/s1_lakh_ama1.mp3">
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus (T=1)</div>
-                <div class="track-sub">OA 0.779 &middot; FMD 238.4 &middot; Severe 1-step collapse</div>
+                <div class="track-sub">OA 0.779 &middot; FMD 238.4 &middot; Severe 1-step degradation</div>
               </div>
-              <span class="pill pill-red">Collapse</span>
+              <span class="pill pill-red">1-Step Drop</span>
             </div>
             <div class="player"></div>
           </div>
@@ -878,13 +939,23 @@
             </div>
             <div class="player"></div>
           </div>
+          <div class="track-card ours" data-src="assets/audio/s1_pop909_sk2.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">ShiKuang (T=2)</div>
+                <div class="track-sub">Best OA 0.917 &middot; FMD 7.29 &middot; Crisp two-hand groove</div>
+              </div>
+              <span class="pill pill-ours">Ours &middot; #1 OA</span>
+            </div>
+            <div class="player"></div>
+          </div>
           <div class="track-card ours" data-src="assets/audio/s1_pop909_sk4.mp3">
             <div class="track-top">
               <div>
                 <div class="track-name">ShiKuang (T=4)</div>
-                <div class="track-sub">OA 0.914 (0.917 at T=2) &middot; FMD 7.91 &middot; Expressive left/right phrasing</div>
+                <div class="track-sub">OA 0.914 &middot; FMD 7.91 &middot; Expressive harmonic phrasing</div>
               </div>
-              <span class="pill pill-ours">Ours &middot; #1 OA</span>
+              <span class="pill pill-ours">Ours &middot; T=4</span>
             </div>
             <div class="player"></div>
           </div>
@@ -924,13 +995,23 @@
             </div>
             <div class="player"></div>
           </div>
-          <div class="track-card ours" data-src="assets/audio/s1_pop1k7_sk2.mp3">
+          <div class="track-card ours" data-src="assets/audio/s1_pop1k7_sk1.mp3">
             <div class="track-top">
               <div>
-                <div class="track-name">ShiKuang (T=4 / T=2)</div>
-                <div class="track-sub">Best OA 0.914 (T=1) &middot; 0.900 (T=4) &middot; FMD 2.58 &middot; Fluid accompaniment</div>
+                <div class="track-name">ShiKuang (T=1)</div>
+                <div class="track-sub">Best OA 0.914 &middot; FMD 2.72 &middot; 89.3 n/s single-pass</div>
               </div>
               <span class="pill pill-ours">Ours &middot; #1 OA</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card ours" data-src="assets/audio/s1_pop1k7_sk4.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">ShiKuang (T=4)</div>
+                <div class="track-sub">OA 0.900 &middot; FMD 2.58 &middot; Lush two-hand accompaniment</div>
+              </div>
+              <span class="pill pill-ours">Ours &middot; T=4</span>
             </div>
             <div class="player"></div>
           </div>
@@ -972,33 +1053,46 @@
         <span class="sec-ref">Paper &sect;3.3 &middot; Table 2 &amp; Fig. 3b</span>
       </div>
       <p class="sec-lead">
-        On paired MidiCaps prompts, <strong>Text-ShiKuang (<em>T</em>=1)</strong> predicts a piece-level instrument roster and pitch-class profile before the first onset—raising exact ensemble coverage from <strong>20.4% (Text2midi)</strong> and <strong>26.0% (8-step Amadeus-S)</strong> to <strong>70.2%</strong>, and instrument F1 from <strong>40.7% / 73.4%</strong> to <strong>78.4%</strong> at <strong>131.9 notes/s</strong> (<strong>6.9&times;</strong> faster than Amadeus-S, <strong>14.2&times;</strong> faster than Text2midi). Below are three held-out test captions where one-pass Text-ShiKuang won across <em>all four</em> independent evaluators (human listeners, Gemini 4 Neon, GPT-6.3 Astra, and Qwen2.5-Omni-7B), while one-step Amadeus-S collapses into unrequested instrument hallucinations (shown in red).
+        On 200 paired MidiCaps test prompts, our converged 40k <strong>Text-ShiKuang</strong> predicts a piece-level instrument roster and pitch-class profile before the first onset—raising exact ensemble coverage from <strong>19.0% (Text2midi)</strong> and <strong>25.5% (8-step Amadeus-S)</strong> to <strong>68.0%</strong> (<em>T</em>=1) and <strong>65.5%</strong> (<em>T</em>=4), and instrument F1 from <strong>43.1% / 72.3%</strong> to <strong>82.3%</strong> (<em>T</em>=1, <strong>132.8 notes/s</strong> — 6.9&times; faster than Amadeus-S and 14.3&times; faster than Text2midi) and <strong>81.6%</strong> (<em>T</em>=4, 66.1 notes/s), with <strong>99.0%</strong> meter and <strong>86.0%</strong> tempo accuracy. Below are three diverse-genre test prompts comparing all five systems side-by-side where 4-pass Text-ShiKuang swept <strong>10/10 cyclic wins</strong> across Gemini Neon and GPT-6.3 Astra (requested instruments in teal/blue, unrequested hallucinations in red).
       </p>
 
-      <!-- Prompt I -->
+      <!-- Prompt I: b_grp_08 (Pop-Rock) -->
       <div class="showcase-block">
         <div class="showcase-header">
-          <div class="showcase-title">Caption I &mdash; C Minor Acoustic Guitar &amp; Electronic Drums</div>
-          <span class="pill pill-ours">4/4 Evaluator Consensus &middot; Human 7:3 &middot; Neon 3/3 &middot; Astra 3/3</span>
+          <div class="showcase-title">Caption I &mdash; Energetic C Major Pop-Rock Band (5-Way Comparison)</div>
+          <span class="pill pill-ours">Unanimous Sweep &middot; Neon 5/5 (5.0/5.0) &middot; Astra 5/5 (5.0/4.0) &middot; 15/15 Text-ShiKuang</span>
         </div>
         <div class="caption-quote">
-          &ldquo;A melodic and relaxing classical piece with electronic elements, featuring an acoustic guitar and drums. The song is in the key of C minor, has a fast tempo, and is written in 4/4 time signature. The chord progression includes Cm, Ebm6, Ab, B, and Fm6.&rdquo;
+          &ldquo;This energetic rock song, infused with a pop sensibility, radiates positivity and motivation through its lively melodies. Propelled by electric and overdriven guitars, electric bass, tenor saxophone, and drums, it maintains a brisk Presto tempo in a 4/4 time signature. Set in the key of C major, the composition features a chord progression of G, C, F, and Bb, contributing to its uplifting and happy atmosphere.&rdquo;
         </div>
         <div class="inst-chips">
-          <span class="chip-label">Requested Ensemble:</span>
-          <span class="pill pill-gold">Acoustic Guitar</span>
+          <span class="chip-label">Requested Ensemble (5):</span>
+          <span class="pill pill-gold">Electric Guitar</span>
+          <span class="pill pill-gold">Overdriven Guitar</span>
+          <span class="pill pill-gold">Electric Bass</span>
+          <span class="pill pill-gold">Tenor Sax</span>
           <span class="pill pill-gold">Drums</span>
-          <span class="pill pill-muted">C minor &middot; 4/4 &middot; Fast</span>
+          <span class="pill pill-muted">C major &middot; 4/4 &middot; Presto</span>
         </div>
-        <img class="roll-img" src="assets/figs/s2_p1_roll.png" alt="Caption I Piano Roll Comparison" />
-        <div class="audio-grid-3">
+        <img class="roll-img" src="assets/figs/s2_p1_roll.png" alt="Caption I 5-Way Piano Roll Comparison" />
+        <div class="audio-grid-5">
+          <div class="track-card ours" data-src="assets/audio/s2_p1_sk4.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Text-ShiKuang (T=4)</div>
+                <div class="track-sub">Exact 5/5 insts &middot; Neon 5.0/5.0 &middot; Astra 5.0/4.0</div>
+              </div>
+              <span class="pill pill-ours">Ours &middot; #1</span>
+            </div>
+            <div class="player"></div>
+          </div>
           <div class="track-card ours" data-src="assets/audio/s2_p1_sk1.mp3">
             <div class="track-top">
               <div>
                 <div class="track-name">Text-ShiKuang (T=1)</div>
-                <div class="track-sub">131.9 notes/s &middot; Clean guitar &amp; drums, crisp minor groove</div>
+                <div class="track-sub">Exact 5/5 insts &middot; 132.8 n/s &middot; Qwen 3/5</div>
               </div>
-              <span class="pill pill-ours">Ours &middot; 1-Pass</span>
+              <span class="pill pill-ours">1-Pass</span>
             </div>
             <div class="player"></div>
           </div>
@@ -1006,9 +1100,19 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus-S (T=8)</div>
-                <div class="track-sub">19.1 notes/s (6.9&times; slower) &middot; 8-step baseline</div>
+                <div class="track-sub">Only 2 insts (misses drums &amp; sax) &middot; 0/15 wins</div>
               </div>
               <span class="pill pill-muted">8-Step</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card" data-src="assets/audio/s2_p1_t2m.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Text2midi</div>
+                <div class="track-sub">AAAI'25 &middot; 9.3 n/s (14.3&times; slower) &middot; 0/15 wins</div>
+              </div>
+              <span class="pill pill-muted">AAAI'25</span>
             </div>
             <div class="player"></div>
           </div>
@@ -1016,41 +1120,52 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus-S (T=1)</div>
-                <div class="track-sub">45.3 notes/s &middot; Severe unrequested instrument hallucination</div>
+                <div class="track-sub">17 chaotic voices &middot; Neon 1.0/1.0 &middot; 0/15 wins</div>
               </div>
-              <span class="pill pill-red">0/30 AI Wins</span>
+              <span class="pill pill-red">Collapse</span>
             </div>
             <div class="player"></div>
           </div>
         </div>
       </div>
 
-      <!-- Prompt II -->
+      <!-- Prompt II: b_grp_09 (Melodic Electronic Holiday) -->
       <div class="showcase-block">
         <div class="showcase-header">
-          <div class="showcase-title">Caption II &mdash; Five-Instrument D Minor Brass, Strings &amp; Marimba Ensemble</div>
-          <span class="pill pill-ours">4/4 Evaluator Consensus &middot; Neon 3/3 &middot; Astra 3/3 &middot; Qwen 2/3</span>
+          <div class="showcase-title">Caption II &mdash; Melodic D Major Electronic Holiday Arrangement</div>
+          <span class="pill pill-ours">Unanimous Sweep &middot; Neon 5/5 (5.0/4.6) &middot; Astra 5/5 &middot; Qwen 5/5 (T=1) &middot; 15/15 Text-ShiKuang</span>
         </div>
         <div class="caption-quote">
-          &ldquo;This lengthy pop and electronic composition, set in D minor, exudes a melodic and uplifting atmosphere. The brass section, string ensemble, electric piano, marimba, and acoustic bass come together to create a rich tapestry of sound... marked Largo.&rdquo;
+          &ldquo;A melodic electronic song in D major, featuring a piano lead accompanied by synth bass, drums, marimba, and electric guitar. With a vivace tempo and 4/4 time signature, it evokes a relaxing and slightly festive atmosphere, perfect for the holiday season.&rdquo;
         </div>
         <div class="inst-chips">
           <span class="chip-label">Requested Ensemble (5):</span>
-          <span class="pill pill-gold">Brass Section</span>
-          <span class="pill pill-gold">String Ensemble</span>
-          <span class="pill pill-gold">Electric Piano</span>
+          <span class="pill pill-gold">Piano Lead</span>
+          <span class="pill pill-gold">Synth Bass</span>
+          <span class="pill pill-gold">Drums</span>
           <span class="pill pill-gold">Marimba</span>
-          <span class="pill pill-gold">Acoustic Bass</span>
+          <span class="pill pill-gold">Electric Guitar</span>
+          <span class="pill pill-muted">D major &middot; 4/4 &middot; Vivace</span>
         </div>
-        <img class="roll-img" src="assets/figs/s2_p2_roll.png" alt="Caption II Piano Roll Comparison" />
-        <div class="audio-grid-3">
+        <img class="roll-img" src="assets/figs/s2_p2_roll.png" alt="Caption II 5-Way Piano Roll Comparison" />
+        <div class="audio-grid-5">
+          <div class="track-card ours" data-src="assets/audio/s2_p2_sk4.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Text-ShiKuang (T=4)</div>
+                <div class="track-sub">Full 5/5 ensemble &middot; Neon 5.0/4.6 &middot; Astra 4.8/4.0</div>
+              </div>
+              <span class="pill pill-ours">Ours &middot; #1</span>
+            </div>
+            <div class="player"></div>
+          </div>
           <div class="track-card ours" data-src="assets/audio/s2_p2_sk1.mp3">
             <div class="track-top">
               <div>
                 <div class="track-name">Text-ShiKuang (T=1)</div>
-                <div class="track-sub">Realizes full 5-part ensemble cleanly via Song Plan</div>
+                <div class="track-sub">Full 5/5 ensemble &middot; Qwen 5/5 (4.8/4.6)</div>
               </div>
-              <span class="pill pill-ours">Ours &middot; 1-Pass</span>
+              <span class="pill pill-ours">1-Pass</span>
             </div>
             <div class="player"></div>
           </div>
@@ -1058,9 +1173,19 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus-S (T=8)</div>
-                <div class="track-sub">Omits requested instruments &middot; 6.9&times; slower</div>
+                <div class="track-sub">Omits drums, marimba &amp; guitar &middot; 0/15 wins</div>
               </div>
               <span class="pill pill-muted">8-Step</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card" data-src="assets/audio/s2_p2_t2m.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Text2midi</div>
+                <div class="track-sub">Omits marimba &middot; Short 17.6s clip &middot; 0/15 wins</div>
+              </div>
+              <span class="pill pill-muted">AAAI'25</span>
             </div>
             <div class="player"></div>
           </div>
@@ -1068,7 +1193,7 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus-S (T=1)</div>
-                <div class="track-sub">Chaotic multi-program bursts under 1-step decoding</div>
+                <div class="track-sub">67 spurious voices &middot; Neon 1.0/1.0 &middot; 0/15 wins</div>
               </div>
               <span class="pill pill-red">Collapse</span>
             </div>
@@ -1077,32 +1202,42 @@
         </div>
       </div>
 
-      <!-- Prompt III -->
+      <!-- Prompt III: b_grp_01 (Dark Classical Film Soundtrack) -->
       <div class="showcase-block">
         <div class="showcase-header">
-          <div class="showcase-title">Caption III &mdash; Five-Instrument D Major Choir, Banjo &amp; Cello Soundtrack</div>
-          <span class="pill pill-ours">4/4 Consensus &middot; Human 11:3 (79%) &middot; Neon/Astra/Qwen Majority</span>
+          <div class="showcase-title">Caption III &mdash; Dark D Minor 3/4 Classical Film Soundtrack</div>
+          <span class="pill pill-ours">Unanimous Sweep &middot; Neon 5/5 (4.2/5.0) &middot; Astra 5/5 (4.6/4.0)</span>
         </div>
         <div class="caption-quote">
-          &ldquo;A cheerful and inspiring Christmas soundtrack featuring a choir, banjo, acoustic bass, piano, and cello, set in the key of D major with a lively Presto tempo and 4/4 time signature, revolving around the chords A, D, and Bm throughout the song.&rdquo;
+          &ldquo;A classical soundtrack piece that evokes a dark and emotional atmosphere, suitable for film. The string ensemble, whistle, cello, and drums create a meditative and relaxing mood. Set in D minor with a 3/4 time signature, the composition moves at an Andante tempo, with a chord progression of F, Dm, Am, and Dm.&rdquo;
         </div>
         <div class="inst-chips">
-          <span class="chip-label">Requested Ensemble (5):</span>
-          <span class="pill pill-gold">Choir Aahs</span>
-          <span class="pill pill-gold">Banjo</span>
-          <span class="pill pill-gold">Acoustic Bass</span>
-          <span class="pill pill-gold">Piano</span>
+          <span class="chip-label">Requested Ensemble (4):</span>
+          <span class="pill pill-gold">String Ensemble</span>
+          <span class="pill pill-gold">Whistle</span>
           <span class="pill pill-gold">Cello</span>
+          <span class="pill pill-gold">Drums</span>
+          <span class="pill pill-muted">D minor &middot; 3/4 &middot; Andante</span>
         </div>
-        <img class="roll-img" src="assets/figs/s2_p3_roll.png" alt="Caption III Piano Roll Comparison" />
-        <div class="audio-grid-3">
+        <img class="roll-img" src="assets/figs/s2_p3_roll.png" alt="Caption III 5-Way Piano Roll Comparison" />
+        <div class="audio-grid-5">
+          <div class="track-card ours" data-src="assets/audio/s2_p3_sk4.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Text-ShiKuang (T=4)</div>
+                <div class="track-sub">Expressive 3/4 D-minor cue &middot; Neon 5.0 Qual</div>
+              </div>
+              <span class="pill pill-ours">Ours &middot; #1</span>
+            </div>
+            <div class="player"></div>
+          </div>
           <div class="track-card ours" data-src="assets/audio/s2_p3_sk1.mp3">
             <div class="track-top">
               <div>
                 <div class="track-name">Text-ShiKuang (T=1)</div>
-                <div class="track-sub">Bright D-major timbre matching choir, banjo, piano &amp; strings</div>
+                <div class="track-sub">Exact 4/4 insts (incl. whistle &amp; drums)</div>
               </div>
-              <span class="pill pill-ours">Ours &middot; 1-Pass</span>
+              <span class="pill pill-ours">1-Pass</span>
             </div>
             <div class="player"></div>
           </div>
@@ -1110,9 +1245,19 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus-S (T=8)</div>
-                <div class="track-sub">8-step baseline &middot; Sparser instrument coverage</div>
+                <div class="track-sub">Misses whistle &amp; drums &middot; 6.9&times; slower</div>
               </div>
               <span class="pill pill-muted">8-Step</span>
+            </div>
+            <div class="player"></div>
+          </div>
+          <div class="track-card" data-src="assets/audio/s2_p3_t2m.mp3">
+            <div class="track-top">
+              <div>
+                <div class="track-name">Text2midi</div>
+                <div class="track-sub">10 off-prompt brass/synth voices &middot; Neon 1.0</div>
+              </div>
+              <span class="pill pill-muted">AAAI'25</span>
             </div>
             <div class="player"></div>
           </div>
@@ -1120,9 +1265,9 @@
             <div class="track-top">
               <div>
                 <div class="track-name">Amadeus-S (T=1)</div>
-                <div class="track-sub">Dissonant pitch clusters &amp; spurious voices</div>
+                <div class="track-sub">Sparse 224-note fragments across 10 voices</div>
               </div>
-              <span class="pill pill-red">Collapse</span>
+              <span class="pill pill-red">Degraded</span>
             </div>
             <div class="player"></div>
           </div>
@@ -1414,13 +1559,13 @@
         <span class="sec-ref">Paper &sect;4.5 &middot; Fig. 7</span>
       </div>
       <p class="sec-lead">
-        When extrapolating to <strong>4,096 notes</strong> (averaging <strong>8.7 minutes</strong> for four-step ShiKuang, nearly 3&times; its 512-slice training window), note-level models experience substantial harmonic decay (&minus;5.6% for REMI, &minus;8.7% for Compound Word), whereas ShiKuang maintains <strong>0.894</strong> consonance in the final quartile with minimal instrument drift (0.068 bits). Compare <strong>Opening (0:00)</strong> versus <strong>Late Movement (3:45)</strong> for the exact four pieces visualized in Figure 7(c&ndash;f).
+        When extrapolating to <strong>4,096 notes</strong> (averaging <strong>10.6 minutes</strong> across 32 SOD generations for four-pass ShiKuang), note-level baselines suffer substantial late-stage harmonic decay (<strong>&minus;6.1 pp</strong> Q1&rarr;Q4 for REMI, <strong>&minus;7.6 pp</strong> for Compound Word), whereas ShiKuang <em>improves</em> consonance by <strong>+1.5 pp</strong> at <em>T</em>=4 (+0.6 pp at <em>T</em>=1) with minimal instrument drift (0.096 bits). Compare <strong>Opening (0:00)</strong> versus <strong>Late Movement (3:45)</strong> for the exact four pieces visualized in Figure 7(c&ndash;f).
       </p>
 
       <div class="fig-frame" style="margin-bottom: 1.4rem;">
         <img src="assets/figs/fig7_longform.png" alt="Figure 7: Long-form consonance, drift, and 4-way 5-minute Chroma SSMs" />
         <div class="fig-caption">
-          <strong>Figure 7 — Long-Form Continuity over 4,096 Notes on SOD.</strong> (a) Quartile consonance retention. (b) First-to-last quartile JSD for pitch-class and instrument distributions. (c&ndash;f) Matched 5-minute Chroma SSMs showing real symphonic structure, REMI loop/fade, Compound Word washout, and ShiKuang's multi-section harmonic return.
+          <strong>Figure 7 — Long-Form Continuity over 4,096 Notes on SOD.</strong> (a) Quartile consonance retention. (b) First-to-last quartile JSD for pitch-class and instrument distributions. (c&ndash;f) Matched 5-minute Chroma SSMs on a common scale showing real orchestral recurrence, REMI harmonic collapse, Compound Word washout, and ShiKuang's sustained multi-section return.
         </div>
       </div>
 
@@ -1431,7 +1576,7 @@
             <span class="long-card-title">(c) Real GT Symphony</span>
             <span class="pill pill-blue">Ref</span>
           </div>
-          <div class="track-sub">10 insts &middot; PCE 2.95 &middot; Classical A&ndash;B&ndash;A&prime; form</div>
+          <div class="track-sub">9.8 min &middot; 12 insts &middot; Cons. 0.91 &rarr; 0.91 across Q1&ndash;Q4</div>
           <div class="mini-slot" data-src="assets/audio/s5_gt_q1.mp3">
             <div class="mini-slot-lbl"><span>Opening (Q1)</span><span>0:00 &ndash; 0:24</span></div>
             <div class="player"></div>
@@ -1446,9 +1591,9 @@
         <div class="long-card">
           <div class="long-card-head">
             <span class="long-card-title">(d) REMI</span>
-            <span class="pill pill-red">&minus;5.6%</span>
+            <span class="pill pill-red">&minus;6.1 pp</span>
           </div>
-          <div class="track-sub">Off-diagonal drift (Q1&ndash;Q4 sim 0.21) &amp; mid-piece loop</div>
+          <div class="track-sub">Consonance drops 0.96 &rarr; 0.75 with late-stage repetition</div>
           <div class="mini-slot" data-src="assets/audio/s5_remi_q1.mp3">
             <div class="mini-slot-lbl"><span>Opening (Q1)</span><span>0:00 &ndash; 0:24</span></div>
             <div class="player"></div>
@@ -1463,9 +1608,9 @@
         <div class="long-card">
           <div class="long-card-head">
             <span class="long-card-title">(e) Compound Word</span>
-            <span class="pill pill-red">&minus;8.7%</span>
+            <span class="pill pill-red">&minus;7.6 pp</span>
           </div>
-          <div class="track-sub">Late-stage harmonic washout (Q4 cons. 0.73)</div>
+          <div class="track-sub">Consonance decays 0.83 &rarr; 0.72 &middot; Key drift 0.335 bits</div>
           <div class="mini-slot" data-src="assets/audio/s5_cpw_q1.mp3">
             <div class="mini-slot-lbl"><span>Opening (Q1)</span><span>0:00 &ndash; 0:24</span></div>
             <div class="player"></div>
@@ -1480,9 +1625,9 @@
         <div class="long-card ours">
           <div class="long-card-head">
             <span class="long-card-title">(f) ShiKuang (T=4)</span>
-            <span class="pill pill-ours">Ours</span>
+            <span class="pill pill-ours">+1.5 pp</span>
           </div>
-          <div class="track-sub">8 insts &middot; PCE 3.02 &middot; Cons. &gt;0.90 across all 4 quarters</div>
+          <div class="track-sub">11.2 min &middot; 8 insts &middot; Cons. rises 0.93 &rarr; 0.96 &middot; Drift 0.035</div>
           <div class="mini-slot" data-src="assets/audio/s5_sk4_q1.mp3">
             <div class="mini-slot-lbl"><span>Opening (Q1)</span><span>0:00 &ndash; 0:24</span></div>
             <div class="player"></div>
@@ -1509,37 +1654,40 @@
         <span class="sec-ref">Paper &sect;5 &middot; Table 4 &amp; Appendices K&ndash;L</span>
       </div>
       <p class="sec-lead">
-        We corroborate objective metrics with a blinded listening study (47 complete submissions) and three independent native-audio multimodal model families evaluated on the exact same loudness-normalized MP3 pool using cyclic three-way slot rotations (Track B) and bidirectional order swaps (Track C): <strong>Gemini 4 Neon</strong>, <strong>GPT-6.3 Astra</strong>, and open-weight <strong>Qwen2.5-Omni-7B</strong>. All four evaluators independently rank a ShiKuang variant first among generators and confirm strong advantages over one-step Amadeus-S and serial inner decoding.
+        We report <strong>47 complete blinded human submissions</strong> alongside a <strong>124-trial &times; 3-family (372 total)</strong> blinded evaluation across <strong>Gemini Neon</strong>, <strong>GPT-6.3 Astra</strong>, and open-weight <strong>Qwen2.5-Omni-7B</strong> using cyclic 5-way rotations (Track B, full 40k Text-ShiKuang + Text2midi + Amadeus-S) and bidirectional order swaps (Track C). In the 5-way audio-model evaluation, <strong>Text-ShiKuang (T=4)</strong> attains the #1 mean Alignment and Quality across <em>all three</em> judge families, taking <strong>74/180</strong> solo wins (<strong>114/180 = 63.3%</strong> combined T=1+T=4 vs. <strong>56/180 = 31.1%</strong> for 8-step Amadeus-S).
       </p>
 
       <div class="table-wrap">
         <table class="academic">
           <thead>
             <tr>
-              <th>Task &amp; System (Denoising Steps)</th>
-              <th>Human Listeners</th>
-              <th>Gemini 4 Neon</th>
-              <th>GPT-6.3 Astra</th>
-              <th>Qwen2.5-Omni-7B</th>
+              <th>Task &amp; System (Passes)</th>
+              <th>Human (N=47)</th>
+              <th>Gemini Neon (124)</th>
+              <th>GPT-6.3 Astra (124)</th>
+              <th>Qwen2.5-Omni-7B (124)</th>
             </tr>
           </thead>
           <tbody>
             <tr class="group-row"><td colspan="5">Track A &mdash; Unconditional Overall Quality on SOD (1&ndash;5 MOS)</td></tr>
-            <tr><td>Reference Music (Real GT)</td><td>4.074</td><td>3.625</td><td>3.875</td><td>4.250</td></tr>
-            <tr class="hl"><td><strong>ShiKuang (T=1)</strong></td><td class="best">4.032</td><td class="best">3.875</td><td class="best">3.750</td><td>3.875</td></tr>
-            <tr class="hl"><td><strong>ShiKuang (T=4)</strong></td><td>3.947</td><td>3.375</td><td class="best">3.750</td><td class="best">4.125</td></tr>
-            <tr><td>REMI</td><td>3.840</td><td>3.250</td><td>3.500</td><td>4.000</td></tr>
-            <tr><td>Amadeus (T=1)</td><td>3.160</td><td>1.250</td><td>2.625</td><td>3.750</td></tr>
+            <tr><td>Reference Music (Real GT)</td><td>4.074</td><td>3.88</td><td>3.38</td><td>4.12</td></tr>
+            <tr class="hl"><td><strong>ShiKuang (T=1)</strong></td><td class="best">4.032</td><td>3.38</td><td class="best">3.25</td><td class="best">4.25</td></tr>
+            <tr class="hl"><td><strong>ShiKuang (T=4)</strong></td><td>3.947</td><td>3.38</td><td>3.00</td><td>3.88</td></tr>
+            <tr><td>REMI</td><td>3.840</td><td>3.12</td><td class="best">3.25</td><td class="best">4.25</td></tr>
+            <tr><td>Amadeus (T=5)</td><td>&mdash;</td><td class="best">3.50</td><td>3.12</td><td>4.12</td></tr>
+            <tr><td>Amadeus (T=1)</td><td>&mdash;</td><td>2.25</td><td>2.62</td><td>3.88</td></tr>
 
-            <tr class="group-row"><td colspan="5">Track B &mdash; Text-to-MIDI Caption Choice Votes (Totals: 188 Human / 30 Cyclic Runs per Model)</td></tr>
-            <tr class="hl"><td><strong>Text-ShiKuang (T=1)</strong></td><td class="best">95 (50.5%)</td><td>13 (43.3%)</td><td>14 (46.7%)</td><td class="best">14 (46.7%)</td></tr>
-            <tr><td>Amadeus-S (T=8)</td><td>72 (38.3%)</td><td class="best">17 (56.7%)</td><td class="best">16 (53.3%)</td><td class="best">14 (46.7%)</td></tr>
-            <tr><td>Amadeus-S (T=1)</td><td>21 (11.2%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>2 (6.7%)</td></tr>
+            <tr class="group-row"><td colspan="5">Track B &mdash; Text-to-MIDI First Choices (188 Human 3-Way / 60 Cyclic 5-Way Runs per Model, 40k Text-ShiKuang)</td></tr>
+            <tr class="hl"><td><strong>Text-ShiKuang (T=4, 40k)</strong></td><td>&mdash;</td><td class="best">26 (43.3%)</td><td class="best">33 (55.0%)</td><td>15 (25.0%)</td></tr>
+            <tr class="hl"><td><strong>Text-ShiKuang (T=1)</strong></td><td class="best">95 (50.5%)</td><td>14 (23.3%)</td><td>9 (15.0%)</td><td>17 (28.3%)</td></tr>
+            <tr><td>Amadeus-S (T=8)</td><td>72 (38.3%)</td><td>18 (30.0%)</td><td>18 (30.0%)</td><td class="best">20 (33.3%)</td></tr>
+            <tr><td>Amadeus-S (T=1)</td><td>21 (11.2%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>6 (10.0%)</td></tr>
+            <tr><td>Text2midi (AAAI'25)</td><td>&mdash;</td><td>2 (3.3%)</td><td>0 (0.0%)</td><td>2 (3.3%)</td></tr>
 
             <tr class="group-row"><td colspan="5">Track C &mdash; Bottom-Up Bass Harmonization A/B (188 Human Votes / 8 Order-Consistent Pairs per Model)</td></tr>
-            <tr class="hl"><td><strong>ShiKuang (T=4)</strong></td><td class="best">81 (59.1% dec.)</td><td class="best">5 / 7 stable</td><td class="best">4 / 5 stable</td><td class="best">1 / 1 stable</td></tr>
-            <tr><td>Serial Inner AR</td><td>56</td><td>2</td><td>1</td><td>0</td></tr>
-            <tr><td>Listener Tie / Model Order Reversal</td><td>51 ties</td><td>1 reversal</td><td>3 reversals</td><td>7 reversals</td></tr>
+            <tr class="hl"><td><strong>ShiKuang (T=4)</strong></td><td class="best">81 (59.1% dec.)</td><td class="best">4 / 7 stable</td><td class="best">4 / 7 stable</td><td>1 / 3 stable</td></tr>
+            <tr><td>Serial Inner AR</td><td>56</td><td>3</td><td>3</td><td class="best">2</td></tr>
+            <tr><td>Listener Tie / Model Order Reversal</td><td>51 ties</td><td>1 reversal</td><td>1 reversal</td><td>5 reversals</td></tr>
           </tbody>
         </table>
       </div>
@@ -1547,36 +1695,34 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SECTION 7: Anonymous Code Artifact                                    -->
+  <!-- SECTION 7: Open-Source Code & Pretrained Weights                      -->
   <!-- ===================================================================== -->
   <section class="chapter" id="sec-code" style="border-bottom: none;">
     <div class="container">
       <div class="section-head">
         <div>
           <span class="sec-num">Section 07 &middot; Reproducibility</span>
-          <h2 class="sec-title">Anonymous Open-Source Code Release</h2>
+          <h2 class="sec-title">Open-Source Code &amp; Pretrained Checkpoints</h2>
         </div>
-        <span class="sec-ref">MIT License &middot; Double-Blind Artifact</span>
+        <span class="sec-ref">MIT License &middot; GitHub &amp; Hugging Face</span>
       </div>
       <p class="sec-lead">
-        The accompanying anonymized repository packages the sparse-onset 2D slice codec, ShiKuang and Text-ShiKuang PyTorch implementations, matched 1D baselines, five-way inner-decoder evaluation matrix, 4,096-note long-horizon suite, and the unified multi-family native Audio-LLM-as-a-Judge harness.
+        All five final converged checkpoints (SOD, LakhClean, POP909, Pop1k7, and 40k Text-ShiKuang MidiCaps) are publicly available on <a href="https://huggingface.co/LiZesheng/ShiKuang" target="_blank" rel="noopener" style="color:var(--teal); font-weight:600;">Hugging Face Hub (LiZesheng/ShiKuang)</a>, alongside the full training, zero-shot C1&ndash;C4 control, long-horizon, and Audio-LLM evaluation codebase on <a href="https://github.com/LIZESHENG13/ShiKuang" target="_blank" rel="noopener" style="color:var(--teal); font-weight:600;">GitHub</a>.
       </p>
 
       <div class="audio-grid-2">
-        <pre class="code-box"><span class="code-c"># Clean modular package structure</span>
-ShiKuang_Release/
-├── shikuang/
-│   ├── representation.py   <span class="code-c"># Sparse-onset 2D slice codec &amp; chord extraction</span>
-│   ├── model.py            <span class="code-c"># Outer RoPE Planner + M^3 + Inner Masked Diffusion</span>
-│   ├── text_model.py       <span class="code-c"># Text-ShiKuang (Flan-T5 + Song Plan + CFG)</span>
-│   ├── metrics.py          <span class="code-c"># OA, consonance, scale consistency &amp; piano-rolls</span>
-│   └── synth.py            <span class="code-c"># FluidSynth -&gt; -16 LUFS MP3 studio rendering</span>
-├── scripts/
-│   ├── train_unconditional.py
-│   ├── train_text2midi.py
-│   ├── eval_paradigm_matrix.py
-│   └── eval_long_horizon.py
-└── audio_judge/            <span class="code-c"># Unified blind native-audio LLM judge suite</span></pre>
+        <pre class="code-box"><span class="code-c"># Download official pretrained weights from Hugging Face</span>
+<span class="code-k">from</span> huggingface_hub <span class="code-k">import</span> hf_hub_download
+
+ckpt = hf_hub_download(
+    repo_id=<span class="code-k">"LiZesheng/ShiKuang"</span>,
+    filename=<span class="code-k">"text-shikuang-midicaps-164m/best.pt"</span>,
+)
+<span class="code-c"># Also available:</span>
+<span class="code-c"># - shikuang-sod-127m/best.pt         (127.7M, 12k)</span>
+<span class="code-c"># - shikuang-lakhclean-127m/best.pt   (127.7M, 16k)</span>
+<span class="code-c"># - shikuang-pop909-127m/best.pt      (127.7M, 6k)</span>
+<span class="code-c"># - shikuang-pop1k7-127m/best.pt      (127.7M, 7.5k)</span></pre>
 
         <pre class="code-box"><span class="code-c"># Quickstart: install &amp; run unconditional + zero-shot C1-C4</span>
 <span class="code-k">pip install</span> -r requirements.txt &amp;&amp; <span class="code-k">pip install</span> -e .
@@ -1598,8 +1744,8 @@ ShiKuang_Release/
 
 <footer>
   <div class="container">
-    <p><strong>ShiKuang: Autoregressive in Time, Parallel in Polyphony</strong> &middot; Anonymous Supplementary Showcase</p>
-    <p>All audio samples are synthesized deterministically from symbolic MIDI using an identical General MIDI SoundFont at 44.1 kHz, loudness-normalized to &minus;16 LUFS, with all container metadata stripped for double-blind review.</p>
+    <p><strong>ShiKuang: Autoregressive in Time, Parallel in Polyphony</strong> &middot; <a href="https://github.com/LIZESHENG13/ShiKuang" style="color:var(--teal);">GitHub</a> &middot; <a href="https://huggingface.co/LiZesheng/ShiKuang" style="color:var(--teal);">Hugging Face Weights</a></p>
+    <p>All audio samples are synthesized deterministically from symbolic MIDI using an identical General MIDI SoundFont at 44.1 kHz, loudness-normalized to &minus;16 LUFS, with all container metadata stripped.</p>
   </div>
 </footer>
 
